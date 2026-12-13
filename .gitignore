@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# .NET / C#
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+
+# Node
+node_modules/
+
+# Local caches & temp
+.compile_cache/
+*.tmp
+*.log
+.env
+.env.*

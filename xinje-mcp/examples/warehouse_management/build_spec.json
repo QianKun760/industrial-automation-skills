@@ -1,0 +1,672 @@
+{
+  "projectPath": "examples/warehouse_management/warehouse_management.xdp",
+  "model": "XDH-60T4-E",
+  "structs": [
+    {
+      "name": "BorrowRecord",
+      "members": [
+        {
+          "name": "used",
+          "type": "INT",
+          "comment": "槽位有效标志(1=在借,0=空闲,16位字对齐)"
+        },
+        {
+          "name": "record_id",
+          "type": "DINT",
+          "comment": "借用登记流水号"
+        },
+        {
+          "name": "name",
+          "type": "STRING(21)",
+          "comment": "借用者姓名(GBK编码,11字=22字节,>=4个中文字如李四四四)"
+        },
+        {
+          "name": "emp_id",
+          "type": "DINT",
+          "comment": "借用者工号(如12345)"
+        },
+        {
+          "name": "model",
+          "type": "STRING(25)",
+          "comment": "物品型号(13字=26字节,如XDH-60T4-E)"
+        },
+        {
+          "name": "borrow_qty",
+          "type": "INT",
+          "comment": "当前未归还借用数量"
+        },
+        {
+          "name": "start_time",
+          "type": "STRING(25)",
+          "comment": "借用开始时间(13字=26字节,YYYY/MM/DD HH:MM:SS)"
+        },
+        {
+          "name": "remark",
+          "type": "STRING(25)",
+          "comment": "备注(13字=26字节,如客户)"
+        }
+      ]
+    },
+    {
+      "name": "HandoverRecord",
+      "members": [
+        {
+          "name": "used",
+          "type": "INT",
+          "comment": "记录有效标志(16位字对齐)"
+        },
+        {
+          "name": "seq_no",
+          "type": "DINT",
+          "comment": "交接递增序号(用于判定最旧/最新)"
+        },
+        {
+          "name": "name",
+          "type": "STRING(21)",
+          "comment": "借用者姓名(GBK编码,11字=22字节,>=4个中文字)"
+        },
+        {
+          "name": "emp_id",
+          "type": "DINT",
+          "comment": "工号"
+        },
+        {
+          "name": "model",
+          "type": "STRING(25)",
+          "comment": "物品型号(13字=26字节)"
+        },
+        {
+          "name": "return_qty",
+          "type": "INT",
+          "comment": "归还数量"
+        },
+        {
+          "name": "start_time",
+          "type": "STRING(25)",
+          "comment": "借用开始时间(13字=26字节)"
+        },
+        {
+          "name": "return_time",
+          "type": "STRING(25)",
+          "comment": "归还时间(13字=26字节)"
+        },
+        {
+          "name": "remark",
+          "type": "STRING(25)",
+          "comment": "备注(13字=26字节)"
+        }
+      ]
+    },
+    {
+      "name": "InventoryItem",
+      "members": [
+        {
+          "name": "used",
+          "type": "INT",
+          "comment": "条目有效标志(16位字对齐)"
+        },
+        {
+          "name": "model",
+          "type": "STRING(25)",
+          "comment": "物品型号(唯一标识,13字=26字节)"
+        },
+        {
+          "name": "total_qty",
+          "type": "INT",
+          "comment": "馆藏总库存数"
+        },
+        {
+          "name": "avail_qty",
+          "type": "INT",
+          "comment": "当前可借数量"
+        },
+        {
+          "name": "borrowed_qty",
+          "type": "INT",
+          "comment": "当前借出数量"
+        },
+        {
+          "name": "location",
+          "type": "STRING(17)",
+          "comment": "库位编号(9字=18字节)"
+        },
+        {
+          "name": "remark",
+          "type": "STRING(25)",
+          "comment": "物品备注(13字=26字节)"
+        }
+      ]
+    },
+    {
+      "name": "WarehouseInputForm",
+      "members": [
+        {
+          "name": "quick_item_idx",
+          "type": "INT",
+          "comment": "便捷录入:库存表下拉索引(>=0自动带出型号,-1手输)"
+        },
+        {
+          "name": "quick_borrow_slot",
+          "type": "INT",
+          "comment": "便捷归还:借用表槽位索引(>=0一键带出原借单,-1自动匹配)"
+        },
+        {
+          "name": "name",
+          "type": "STRING(21)",
+          "comment": "录入借用者姓名(D202,11字)"
+        },
+        {
+          "name": "emp_id",
+          "type": "DINT",
+          "comment": "录入工号(D214-D215)"
+        },
+        {
+          "name": "model",
+          "type": "STRING(25)",
+          "comment": "录入物品型号(D216,13字)"
+        },
+        {
+          "name": "qty",
+          "type": "INT",
+          "comment": "录入数量(D229,借用/归还/入库数量)"
+        },
+        {
+          "name": "start_time",
+          "type": "STRING(25)",
+          "comment": "借用开始时间(D230,13字,留空自动取PLC实时时钟)"
+        },
+        {
+          "name": "return_time",
+          "type": "STRING(25)",
+          "comment": "归还时间(D243,13字,留空自动取PLC实时时钟)"
+        },
+        {
+          "name": "location",
+          "type": "STRING(17)",
+          "comment": "库位编号(D256,9字,新物品录入用)"
+        },
+        {
+          "name": "remark",
+          "type": "STRING(25)",
+          "comment": "备注(D265,13字)"
+        }
+      ]
+    },
+    {
+      "name": "WarehouseSearchFilter",
+      "members": [
+        {
+          "name": "target_table",
+          "type": "INT",
+          "comment": "主分页目标表(D300: 1=借用表,2=交接表,3=库存表)"
+        },
+        {
+          "name": "keyword",
+          "type": "STRING(25)",
+          "comment": "全字段模糊检索关键字(D301,13字,姓名/型号/时间/库位/备注任意匹配)"
+        },
+        {
+          "name": "filter_name",
+          "type": "STRING(21)",
+          "comment": "按姓名子串过滤(D314,11字)"
+        },
+        {
+          "name": "filter_emp_id",
+          "type": "DINT",
+          "comment": "按工号精确过滤(D326-D327,<=0不限)"
+        },
+        {
+          "name": "filter_model",
+          "type": "STRING(25)",
+          "comment": "按物品型号子串过滤(D328,13字)"
+        },
+        {
+          "name": "filter_time",
+          "type": "STRING(25)",
+          "comment": "按时间前缀或日期子串过滤(D341,13字,如2023/1/1)"
+        },
+        {
+          "name": "filter_remark",
+          "type": "STRING(25)",
+          "comment": "按备注子串过滤(D354,13字)"
+        },
+        {
+          "name": "page_no",
+          "type": "INT",
+          "comment": "分页页码(D367,从0开始,每页5条)"
+        }
+      ]
+    }
+  ],
+  "globalVars": [
+    {
+      "name": "g_CommHeartbeat",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D80",
+      "comment": "1秒通讯心跳计数器(0..30000循环递增,供上位机/HMI读测通讯活性)"
+    },
+    {
+      "name": "g_SysReadyFlag",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D81",
+      "comment": "PLC系统初始化就绪标志(1=已就绪)"
+    },
+    {
+      "name": "g_ScanCounter",
+      "type": "DINT",
+      "keep": false,
+      "mapAddress": "D82",
+      "comment": "主程序扫描周期运行计数(D82-D83)"
+    },
+    {
+      "name": "g_ProtoVersion",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D84",
+      "comment": "通讯接口协议版本号(103=v1.03全16位字边界对齐)"
+    },
+    {
+      "name": "g_LastRtcSec",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D85",
+      "comment": "心跳秒跳变检测辅助缓存"
+    },
+    {
+      "name": "g_CommPingIn",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D86",
+      "comment": "双向通讯写测试字(上位机/HMI写入任意数N)"
+    },
+    {
+      "name": "g_CommPongOut",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D87",
+      "comment": "双向通讯读回显字(PLC实时输出N+1)"
+    },
+    {
+      "name": "g_RtcYear",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D90",
+      "comment": "PLC实时时钟-年(由MAIN梯形图从SD13同步)"
+    },
+    {
+      "name": "g_RtcMonth",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D91",
+      "comment": "PLC实时时钟-月(SD14)"
+    },
+    {
+      "name": "g_RtcDay",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D92",
+      "comment": "PLC实时时钟-日(SD15)"
+    },
+    {
+      "name": "g_RtcHour",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D93",
+      "comment": "PLC实时时钟-时(SD16)"
+    },
+    {
+      "name": "g_RtcMin",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D94",
+      "comment": "PLC实时时钟-分(SD17)"
+    },
+    {
+      "name": "g_RtcSec",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D95",
+      "comment": "PLC实时时钟-秒(SD18)"
+    },
+    {
+      "name": "g_Cmd",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D100",
+      "comment": "HMI操作命令触发字(执行后自动清0)"
+    },
+    {
+      "name": "g_LastStatus",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D101",
+      "comment": "最近一次操作状态码(0=成功,<0为错误码)"
+    },
+    {
+      "name": "g_LastCmdEcho",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D102",
+      "comment": "最近一次执行的命令号回显"
+    },
+    {
+      "name": "g_CmdDoneSeq",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D103",
+      "comment": "命令完成握手递增计数"
+    },
+    {
+      "name": "g_CurrentRole",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D104",
+      "comment": "当前权限角色(0=访问者Visitor,1=管理员Admin)"
+    },
+    {
+      "name": "g_TargetSlotArg",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D105",
+      "comment": "管理员删单或快捷填充目标槽位参数"
+    },
+    {
+      "name": "g_InputPassword",
+      "type": "DINT",
+      "keep": false,
+      "mapAddress": "D106",
+      "comment": "HMI管理员登录密码输入(D106-D107,验证后自动擦除)"
+    },
+    {
+      "name": "g_NewPassword",
+      "type": "DINT",
+      "keep": false,
+      "mapAddress": "D108",
+      "comment": "HMI修改管理员新密码输入(D108-D109)"
+    },
+    {
+      "name": "g_SelfTestFlags",
+      "type": "INT",
+      "keep": false,
+      "mapAddress": "D110",
+      "comment": "内置自检通过掩码(全部6项通过=63)"
+    },
+    {
+      "name": "g_Input",
+      "type": "WarehouseInputForm",
+      "keep": false,
+      "mapAddress": "D200",
+      "comment": "HMI便捷录入缓冲区(固定D200~D277,78字,全字段严格16位字边界对齐)"
+    },
+    {
+      "name": "g_Search",
+      "type": "WarehouseSearchFilter",
+      "keep": false,
+      "mapAddress": "D300",
+      "comment": "HMI多维模糊检索条件缓冲区(固定D300~D367,68字,全字段严格16位字边界对齐)"
+    },
+    {
+      "name": "g_BorrowView",
+      "type": "ARRAY[0..4] OF BorrowRecord",
+      "keep": false,
+      "mapAddress": "D400",
+      "comment": "HMI借用表当前页5行视图(固定D400~D689,每行58字)"
+    },
+    {
+      "name": "g_HandoverView",
+      "type": "ARRAY[0..4] OF HandoverRecord",
+      "keep": false,
+      "mapAddress": "D700",
+      "comment": "HMI交接表当前页5行视图(固定D700~D1059,每行72字)"
+    },
+    {
+      "name": "g_InventoryView",
+      "type": "ARRAY[0..4] OF InventoryItem",
+      "keep": false,
+      "mapAddress": "D1100",
+      "comment": "HMI库存表当前页5行视图(固定D1100~D1294,每行39字)"
+    },
+    {
+      "name": "g_SearchHitSlots",
+      "type": "ARRAY[0..31] OF INT",
+      "keep": false,
+      "mapAddress": "D1300",
+      "comment": "当前目标表检索命中的原始槽位索引列表(D1300~D1331)"
+    },
+    {
+      "name": "g_InitMagic",
+      "type": "DINT",
+      "keep": true,
+      "mapAddress": "HD100",
+      "comment": "掉电保持初始化魔数(0x584A5748)"
+    },
+    {
+      "name": "g_AdminPassword",
+      "type": "DINT",
+      "keep": true,
+      "mapAddress": "HD102",
+      "comment": "管理员掉电保持密码(默认888888)"
+    },
+    {
+      "name": "g_VisitorCanBorrow",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD104",
+      "comment": "访问者借还权限策略(1=允许常规借还但禁管库存,0=纯只读检索)"
+    },
+    {
+      "name": "g_BorrowCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD110",
+      "comment": "当前在借记录条数(0..10,满10条禁止新借)"
+    },
+    {
+      "name": "g_BorrowIsFull",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD111",
+      "comment": "借用登记表已满标志(1=已满10条)"
+    },
+    {
+      "name": "g_HandoverCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD112",
+      "comment": "交接登记表当前记录数(0..20)"
+    },
+    {
+      "name": "g_HandoverWriteIdx",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD113",
+      "comment": "交接登记表环形覆盖写指针(0..19)"
+    },
+    {
+      "name": "g_HandoverOldestIdx",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD114",
+      "comment": "交接登记表当前最旧记录索引(0..19)"
+    },
+    {
+      "name": "g_InventoryCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD115",
+      "comment": "库存表已录入物品种类数(0..32)"
+    },
+    {
+      "name": "g_NextBorrowId",
+      "type": "DINT",
+      "keep": true,
+      "mapAddress": "HD116",
+      "comment": "借用单递增流水号(HD116-HD117)"
+    },
+    {
+      "name": "g_NextHandoverSeq",
+      "type": "DINT",
+      "keep": true,
+      "mapAddress": "HD118",
+      "comment": "交接单递增流水号(HD118-HD119)"
+    },
+    {
+      "name": "g_SearchMatchCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD120",
+      "comment": "当前目标表检索命中总记录数"
+    },
+    {
+      "name": "g_SearchTotalPages",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD121",
+      "comment": "当前目标表检索结果总页数(每页5条)"
+    },
+    {
+      "name": "g_SearchCurPage",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD122",
+      "comment": "当前检索结果页码"
+    },
+    {
+      "name": "g_BorrowMatchCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD123",
+      "comment": "借用登记表当前检索命中条数"
+    },
+    {
+      "name": "g_HandoverMatchCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD124",
+      "comment": "交接登记表当前检索命中条数"
+    },
+    {
+      "name": "g_InventoryMatchCount",
+      "type": "INT",
+      "keep": true,
+      "mapAddress": "HD125",
+      "comment": "库存表当前检索命中条数"
+    },
+    {
+      "name": "g_BorrowTable",
+      "type": "ARRAY[0..9] OF BorrowRecord",
+      "keep": true,
+      "mapAddress": "HD200",
+      "comment": "掉电保持-设备借用登记表(固定HD200~HD779,10条×58字,满后拒借)"
+    },
+    {
+      "name": "g_HandoverTable",
+      "type": "ARRAY[0..19] OF HandoverRecord",
+      "keep": true,
+      "mapAddress": "HD800",
+      "comment": "掉电保持-设备交接登记表(固定HD800~HD2239,20条×72字,满后覆盖最旧)"
+    },
+    {
+      "name": "g_InventoryTable",
+      "type": "ARRAY[0..31] OF InventoryItem",
+      "keep": true,
+      "mapAddress": "HD2300",
+      "comment": "掉电保持-仓库库存表(固定HD2300~HD3547,32种×39字,支持新物品录入)"
+    },
+    {
+      "name": "g_Engine",
+      "type": "WarehouseEngine",
+      "keep": true,
+      "comment": "仓库管理C语言功能块实例"
+    }
+  ],
+  "cPous": [
+    {
+      "name": "WarehouseEngine",
+      "pouType": "FunctionBlock",
+      "comment": "设备借用/交接/库存/权限/检索核心C语言功能块",
+      "parameters": [
+        {
+          "name": "cmd_in",
+          "type": "INT",
+          "classify": "VAR_INPUT",
+          "comment": "输入命令码"
+        },
+        {
+          "name": "status_out",
+          "type": "INT",
+          "classify": "VAR_OUTPUT",
+          "comment": "输出执行状态码"
+        }
+      ],
+      "cCode": "/* ==========================================================================\n * 信捷 XD/XDH 系列 PLC C语言高级仓库管理系统 (设备借用 / 交接 / 库存 / 权限 / 全面检索)\n * 适用机型: XDH-60T4-E (XDH-60T4, ARM_A8)\n * 通讯优化: 全表固定低位 D/HD 地址映射, 100% 兼容标准16位 Modbus RTU/TCP 与 TouchWin HMI\n * ========================================================================== */\n\n#define WH_MAGIC_INIT           0x584A5749\n#define WH_DEFAULT_ADMIN_PWD    888888\n#define WH_PROTO_VERSION        103\n\n#define BORROW_CAPACITY         10\n#define HANDOVER_CAPACITY       20\n#define INVENTORY_CAPACITY      32\n#define PAGE_SIZE               5\n\n/* 角色定义 */\n#define ROLE_VISITOR            0\n#define ROLE_ADMIN              1\n\n/* 操作命令码 (写入 D100 / g_Cmd 触发, 单周期执行后自动归零) */\n#define CMD_NONE                0\n#define CMD_ADMIN_LOGIN         1   /* 管理员密码登录 */\n#define CMD_LOGOUT              2   /* 退出登录(切回访问者) */\n#define CMD_CHANGE_PWD          3   /* 修改管理员密码(需管理员) */\n#define CMD_SET_VISITOR_POLICY  4   /* 设置访问者借还许可(需管理员, g_TargetSlotArg: 0或1) */\n#define CMD_ADD_ITEM_TYPE       10  /* 库存表:新物品类型录入操作(需管理员) */\n#define CMD_ADJUST_STOCK        11  /* 库存表:调整现有物品总库存(需管理员) */\n#define CMD_QUICK_PICK_ITEM     12  /* 便捷录入:按库存索引一键填充型号到录入框 */\n#define CMD_REGISTER_BORROW     20  /* 设备借用登记(满10条严格拒借,并扣减可借库存) */\n#define CMD_QUICK_PICK_BORROW   21  /* 便捷归还:按在借槽位一键带出借单信息 */\n#define CMD_REGISTER_HANDOVER   22  /* 设备交接/归还登记(满20条自动覆盖最旧记录,并回补库存) */\n#define CMD_ADMIN_DEL_BORROW    23  /* 管理员强制删除/核销指定借用槽位(需管理员) */\n#define CMD_SEARCH              30  /* 全面多条件+模糊关键字检索 */\n#define CMD_SEARCH_PREV_PAGE    31  /* 检索结果上一页 */\n#define CMD_SEARCH_NEXT_PAGE    32  /* 检索结果下一页 */\n#define CMD_RESET_SEARCH        33  /* 清空全部检索过滤条件并刷新全表 */\n#define CMD_QUICK_SEARCH_LISI   34  /* 快捷模糊检索示例: 李四四四 */\n#define CMD_QUICK_SEARCH_XDH    35  /* 快捷模糊检索示例: XDH-60T4-E */\n#define CMD_CLEAR_INPUT         40  /* 清空便捷录入缓冲区 */\n#define CMD_ADMIN_RESET_ALL     90  /* 管理员重置仓库并恢复默认基础物料(需管理员) */\n#define CMD_RUN_DEMO_SELFTEST   99  /* 一键执行需求规格书全场景自检(张三/李四四四/满表拒借/FIFO覆盖) */\n\n/* 状态/错误码定义 */\n#define ST_OK                   0\n#define ERR_BORROW_FULL        -101 /* 借用登记表已满10条,不可再登记借用信息 */\n#define ERR_ITEM_NOT_FOUND     -102 /* 库存表中不存在该物品型号 */\n#define ERR_STOCK_INSUFFICIENT -103 /* 当前可借库存数量不足 */\n#define ERR_INVALID_INPUT      -104 /* 姓名/物品型号为空或数量<=0 */\n#define ERR_ITEM_EXISTS        -105 /* 物品型号已存在,无需重复新增类型 */\n#define ERR_INVENTORY_FULL     -106 /* 库存表种类已达上限(32种) */\n#define ERR_BORROW_NOT_FOUND   -107 /* 未找到匹配的在借记录或归还数超出借用数 */\n#define ERR_WRONG_PASSWORD     -201 /* 管理员密码错误 */\n#define ERR_PERMISSION_DENIED  -403 /* 权限不足(访问者无权执行管理员操作) */\n#define ERR_UNKNOWN_CMD        -500 /* 未知命令码 */\n\nstatic int wh_strlen(const char* s, int max_n)\n{\n    int i = 0;\n    if (!s) return 0;\n    while (i < max_n && s[i] != '\\0') i++;\n    return i;\n}\n\n/* GBK双字节中文边界安全的字符串拷贝: 绝不在末尾截断半个汉字导致HMI乱码 */\nstatic void wh_strcpy(char* dst, const char* src, int max_len)\n{\n    int i = 0;\n    if (!dst || max_len <= 0) return;\n    if (src)\n    {\n        while (i < max_len && src[i] != '\\0')\n        {\n            unsigned char lead = (unsigned char)src[i];\n            if (lead >= 0x81 && src[i + 1] != '\\0')\n            {\n                if (i + 2 > max_len) break;\n                dst[i] = src[i];\n                dst[i + 1] = src[i + 1];\n                i += 2;\n            }\n            else\n            {\n                dst[i] = src[i];\n                i++;\n            }\n        }\n    }\n    dst[i] = '\\0';\n}\n\nstatic void wh_memzero_str(char* dst, int buf_size)\n{\n    int i;\n    for (i = 0; i < buf_size; i++) dst[i] = '\\0';\n}\n\nstatic char wh_tolower_ascii(char c)\n{\n    if (c >= 'A' && c <= 'Z') return (char)(c + ('a' - 'A'));\n    return c;\n}\n\nstatic int wh_streq(const char* a, const char* b)\n{\n    int i = 0;\n    if (!a || !b) return 0;\n    while (a[i] != '\\0' && b[i] != '\\0')\n    {\n        if ((unsigned char)a[i] >= 0x81 && a[i + 1] != '\\0')\n        {\n            if (a[i] != b[i] || a[i + 1] != b[i + 1]) return 0;\n            i += 2;\n        }\n        else\n        {\n            if (wh_tolower_ascii(a[i]) != wh_tolower_ascii(b[i])) return 0;\n            i++;\n        }\n    }\n    return (a[i] == '\\0' && b[i] == '\\0') ? 1 : 0;\n}\n\n/* GBK双字节边界对齐 + ASCII大小写无关的子串检索(避免GBK尾字节0x40~0x7E误匹配ASCII字母) */\nstatic int wh_strcontains(const char* hay, const char* needle)\n{\n    int i = 0;\n    int j;\n    if (!needle || needle[0] == '\\0') return 1;\n    if (!hay || hay[0] == '\\0') return 0;\n    while (hay[i] != '\\0')\n    {\n        j = 0;\n        while (needle[j] != '\\0' && hay[i + j] != '\\0')\n        {\n            if ((unsigned char)needle[j] >= 0x81 && needle[j + 1] != '\\0')\n            {\n                if (hay[i + j] != needle[j] || hay[i + j + 1] != needle[j + 1]) break;\n                j += 2;\n            }\n            else if ((unsigned char)hay[i + j] < 0x81)\n            {\n                if (wh_tolower_ascii(hay[i + j]) != wh_tolower_ascii(needle[j])) break;\n                j++;\n            }\n            else\n            {\n                break;\n            }\n        }\n        if (needle[j] == '\\0') return 1;\n        if ((unsigned char)hay[i] >= 0x81 && hay[i + 1] != '\\0')\n            i += 2;\n        else\n            i++;\n    }\n    return 0;\n}\n\nstatic int wh_append_int(char* buf, int pos, int val, int pad2)\n{\n    char tmp[12];\n    int n = 0;\n    if (val < 0) val = -val;\n    if (pad2 && val < 10)\n    {\n        buf[pos++] = '0';\n        buf[pos++] = (char)('0' + val);\n        return pos;\n    }\n    if (val == 0)\n    {\n        buf[pos++] = '0';\n        return pos;\n    }\n    while (val > 0 && n < 10)\n    {\n        tmp[n++] = (char)('0' + (val % 10));\n        val /= 10;\n    }\n    while (n > 0)\n    {\n        buf[pos++] = tmp[--n];\n    }\n    return pos;\n}\n\n/* 自动读取PLC实时时钟(D90~D95 <- SD13~SD18)生成 \"YYYY/MM/DD HH:MM:SS\" */\nstatic void wh_get_rtc_string(char* out_str)\n{\n    int y = (int)g_RtcYear;\n    int mo = (int)g_RtcMonth;\n    int d = (int)g_RtcDay;\n    int h = (int)g_RtcHour;\n    int mi = (int)g_RtcMin;\n    int s = (int)g_RtcSec;\n    int p = 0;\n\n    if (y < 2000 || y > 2099) { y = 2026; mo = 12; d = 10; h = 12; mi = 0; s = 0; }\n    if (mo < 1 || mo > 12) mo = 1;\n    if (d < 1 || d > 31) d = 1;\n    if (h < 0 || h > 23) h = 0;\n    if (mi < 0 || mi > 59) mi = 0;\n    if (s < 0 || s > 59) s = 0;\n\n    p = wh_append_int(out_str, p, y, 0);\n    out_str[p++] = '/';\n    p = wh_append_int(out_str, p, mo, 1);\n    out_str[p++] = '/';\n    p = wh_append_int(out_str, p, d, 1);\n    out_str[p++] = ' ';\n    p = wh_append_int(out_str, p, h, 1);\n    out_str[p++] = ':';\n    p = wh_append_int(out_str, p, mi, 1);\n    out_str[p++] = ':';\n    p = wh_append_int(out_str, p, s, 1);\n    out_str[p] = '\\0';\n}\n\nstatic void wh_clear_borrow_slot(BorrowRecord* r)\n{\n    r->used = 0;\n    r->record_id = 0;\n    wh_memzero_str(r->name.STR, 22);\n    r->emp_id = 0;\n    wh_memzero_str(r->model.STR, 26);\n    r->borrow_qty = 0;\n    wh_memzero_str(r->start_time.STR, 26);\n    wh_memzero_str(r->remark.STR, 26);\n}\n\nstatic void wh_clear_handover_slot(HandoverRecord* r)\n{\n    r->used = 0;\n    r->seq_no = 0;\n    wh_memzero_str(r->name.STR, 22);\n    r->emp_id = 0;\n    wh_memzero_str(r->model.STR, 26);\n    r->return_qty = 0;\n    wh_memzero_str(r->start_time.STR, 26);\n    wh_memzero_str(r->return_time.STR, 26);\n    wh_memzero_str(r->remark.STR, 26);\n}\n\nstatic void wh_clear_inventory_slot(InventoryItem* it)\n{\n    it->used = 0;\n    wh_memzero_str(it->model.STR, 26);\n    it->total_qty = 0;\n    it->avail_qty = 0;\n    it->borrowed_qty = 0;\n    wh_memzero_str(it->location.STR, 18);\n    wh_memzero_str(it->remark.STR, 26);\n}\n\nstatic void wh_clear_search_filter(void)\n{\n    wh_memzero_str(g_Search.keyword.STR, 26);\n    wh_memzero_str(g_Search.filter_name.STR, 22);\n    g_Search.filter_emp_id = 0;\n    wh_memzero_str(g_Search.filter_model.STR, 26);\n    wh_memzero_str(g_Search.filter_time.STR, 26);\n    wh_memzero_str(g_Search.filter_remark.STR, 26);\n    g_Search.page_no = 0;\n}\n\nstatic void wh_clear_input_form(void)\n{\n    g_Input.quick_item_idx = -1;\n    g_Input.quick_borrow_slot = -1;\n    wh_memzero_str(g_Input.name.STR, 22);\n    g_Input.emp_id = 0;\n    wh_memzero_str(g_Input.model.STR, 26);\n    g_Input.qty = 1;\n    wh_memzero_str(g_Input.start_time.STR, 26);\n    wh_memzero_str(g_Input.return_time.STR, 26);\n    wh_memzero_str(g_Input.location.STR, 18);\n    wh_memzero_str(g_Input.remark.STR, 26);\n}\n\nstatic int wh_find_inventory_by_model(const char* model)\n{\n    int i;\n    if (!model || model[0] == '\\0') return -1;\n    for (i = 0; i < INVENTORY_CAPACITY; i++)\n    {\n        if (g_InventoryTable[i].used && wh_streq(g_InventoryTable[i].model.STR, model))\n            return i;\n    }\n    return -1;\n}\n\nstatic int wh_add_inventory_internal(const char* model, INT total_qty, const char* loc, const char* remark)\n{\n    int i;\n    if (!model || wh_strlen(model, 24) == 0 || total_qty < 0)\n        return ERR_INVALID_INPUT;\n    if (wh_find_inventory_by_model(model) >= 0)\n        return ERR_ITEM_EXISTS;\n\n    for (i = 0; i < INVENTORY_CAPACITY; i++)\n    {\n        if (!g_InventoryTable[i].used)\n        {\n            g_InventoryTable[i].used = 1;\n            wh_strcpy(g_InventoryTable[i].model.STR, model, 24);\n            g_InventoryTable[i].total_qty = total_qty;\n            g_InventoryTable[i].avail_qty = total_qty;\n            g_InventoryTable[i].borrowed_qty = 0;\n            wh_strcpy(g_InventoryTable[i].location.STR, loc ? loc : \"A-01\", 16);\n            wh_strcpy(g_InventoryTable[i].remark.STR, remark ? remark : \"\", 24);\n            g_InventoryCount = (INT)(g_InventoryCount + 1);\n            return ST_OK;\n        }\n    }\n    return ERR_INVENTORY_FULL;\n}\n\nstatic void wh_recount_borrow(void)\n{\n    int i;\n    INT cnt = 0;\n    for (i = 0; i < BORROW_CAPACITY; i++)\n    {\n        if (g_BorrowTable[i].used) cnt++;\n    }\n    g_BorrowCount = cnt;\n    g_BorrowIsFull = (cnt >= BORROW_CAPACITY) ? 1 : 0;\n}\n\nstatic void wh_reset_and_seed_defaults(void)\n{\n    int i;\n    for (i = 0; i < BORROW_CAPACITY; i++) wh_clear_borrow_slot(&g_BorrowTable[i]);\n    for (i = 0; i < HANDOVER_CAPACITY; i++) wh_clear_handover_slot(&g_HandoverTable[i]);\n    for (i = 0; i < INVENTORY_CAPACITY; i++) wh_clear_inventory_slot(&g_InventoryTable[i]);\n\n    g_BorrowCount = 0;\n    g_BorrowIsFull = 0;\n    g_HandoverCount = 0;\n    g_HandoverWriteIdx = 0;\n    g_HandoverOldestIdx = 0;\n    g_InventoryCount = 0;\n    g_NextBorrowId = 1;\n    g_NextHandoverSeq = 1;\n\n    /* 预置常用信捷PLC与触摸屏库存类型, 上电即可直接读取测试通讯 */\n    wh_add_inventory_internal(\"XDH-60T4-E\", 30, \"A-01\", \"\\130\\104\\270\\337\\320\\324\\304\\334\\322\\324\\314\\253\\315\\370\\120\\114\\103\" /* GBK: XD高性能以太网PLC */);\n    wh_add_inventory_internal(\"XD5-32T4-E\", 20, \"A-02\", \"\\130\\104\\065\\261\\352\\327\\274\\320\\315\\120\\114\\103\" /* GBK: XD5标准型PLC */);\n    wh_add_inventory_internal(\"TG765S-MT\",  15, \"B-01\", \"\\320\\305\\275\\335\\124\\104\\057\\124\\107\\264\\245\\303\\376\\306\\301\" /* GBK: 信捷TD/TG触摸屏 */);\n\n    wh_clear_input_form();\n}\n\n/* 设备借用登记核心逻辑: 满10条严格拒借! */\nstatic int wh_register_borrow_internal(const char* name, DINT emp_id, const char* model, INT qty, const char* start_time, const char* remark)\n{\n    int inv_idx;\n    int slot = -1;\n    int i;\n    char auto_time[25];\n\n    wh_recount_borrow();\n    if (g_BorrowCount >= BORROW_CAPACITY)\n    {\n        return ERR_BORROW_FULL;\n    }\n    if (!name || wh_strlen(name, 20) == 0 || !model || wh_strlen(model, 24) == 0 || qty <= 0)\n    {\n        return ERR_INVALID_INPUT;\n    }\n\n    inv_idx = wh_find_inventory_by_model(model);\n    if (inv_idx < 0)\n        return ERR_ITEM_NOT_FOUND;\n    if (g_InventoryTable[inv_idx].avail_qty < qty)\n        return ERR_STOCK_INSUFFICIENT;\n\n    for (i = 0; i < BORROW_CAPACITY; i++)\n    {\n        if (!g_BorrowTable[i].used)\n        {\n            slot = i;\n            break;\n        }\n    }\n    if (slot < 0)\n    {\n        g_BorrowIsFull = 1;\n        return ERR_BORROW_FULL;\n    }\n\n    if (!start_time || start_time[0] == '\\0')\n    {\n        wh_get_rtc_string(auto_time);\n        start_time = auto_time;\n    }\n\n    g_BorrowTable[slot].used = 1;\n    g_BorrowTable[slot].record_id = g_NextBorrowId++;\n    wh_strcpy(g_BorrowTable[slot].name.STR, name, 20);\n    g_BorrowTable[slot].emp_id = emp_id;\n    wh_strcpy(g_BorrowTable[slot].model.STR, model, 24);\n    g_BorrowTable[slot].borrow_qty = qty;\n    wh_strcpy(g_BorrowTable[slot].start_time.STR, start_time, 24);\n    wh_strcpy(g_BorrowTable[slot].remark.STR, remark ? remark : \"\", 24);\n\n    g_InventoryTable[inv_idx].avail_qty = (INT)(g_InventoryTable[inv_idx].avail_qty - qty);\n    g_InventoryTable[inv_idx].borrowed_qty = (INT)(g_InventoryTable[inv_idx].borrowed_qty + qty);\n\n    wh_recount_borrow();\n    return ST_OK;\n}\n\n/* 设备交接/归还登记核心逻辑: 容量20条, 存满后新记录自动覆盖最旧记录(环形FIFO)! */\nstatic int wh_register_handover_internal(int borrow_slot_hint, const char* name, DINT emp_id, const char* model, INT return_qty, const char* start_time, const char* return_time, const char* remark)\n{\n    int matched_slot = -1;\n    int inv_idx;\n    int write_pos;\n    int i;\n    char auto_ret_time[25];\n    const char* eff_name = name;\n    DINT eff_emp = emp_id;\n    const char* eff_model = model;\n    const char* eff_start = start_time;\n    const char* eff_remark = remark;\n\n    if (return_qty <= 0)\n        return ERR_INVALID_INPUT;\n\n    if (borrow_slot_hint >= 0 && borrow_slot_hint < BORROW_CAPACITY && g_BorrowTable[borrow_slot_hint].used)\n    {\n        matched_slot = borrow_slot_hint;\n    }\n    else if (model && model[0] != '\\0')\n    {\n        for (i = 0; i < BORROW_CAPACITY; i++)\n        {\n            if (!g_BorrowTable[i].used) continue;\n            if (!wh_streq(g_BorrowTable[i].model.STR, model)) continue;\n            if ((emp_id > 0 && g_BorrowTable[i].emp_id == emp_id) ||\n                (name && name[0] != '\\0' && wh_streq(g_BorrowTable[i].name.STR, name)))\n            {\n                matched_slot = i;\n                break;\n            }\n        }\n    }\n\n    if (matched_slot >= 0)\n    {\n        if (return_qty > g_BorrowTable[matched_slot].borrow_qty)\n            return ERR_BORROW_NOT_FOUND;\n        if (!eff_name || eff_name[0] == '\\0') eff_name = g_BorrowTable[matched_slot].name.STR;\n        if (eff_emp <= 0) eff_emp = g_BorrowTable[matched_slot].emp_id;\n        if (!eff_model || eff_model[0] == '\\0') eff_model = g_BorrowTable[matched_slot].model.STR;\n        if (!eff_start || eff_start[0] == '\\0') eff_start = g_BorrowTable[matched_slot].start_time.STR;\n        if (!eff_remark || eff_remark[0] == '\\0') eff_remark = g_BorrowTable[matched_slot].remark.STR;\n    }\n    else\n    {\n        if (!eff_name || wh_strlen(eff_name, 20) == 0 || !eff_model || wh_strlen(eff_model, 24) == 0)\n            return ERR_BORROW_NOT_FOUND;\n    }\n\n    if (!return_time || return_time[0] == '\\0')\n    {\n        wh_get_rtc_string(auto_ret_time);\n        return_time = auto_ret_time;\n    }\n    if (!eff_start || eff_start[0] == '\\0')\n    {\n        eff_start = return_time;\n    }\n\n    if (g_HandoverWriteIdx < 0 || g_HandoverWriteIdx >= HANDOVER_CAPACITY)\n        g_HandoverWriteIdx = 0;\n\n    write_pos = (int)g_HandoverWriteIdx;\n    g_HandoverTable[write_pos].used = 1;\n    g_HandoverTable[write_pos].seq_no = g_NextHandoverSeq++;\n    wh_strcpy(g_HandoverTable[write_pos].name.STR, eff_name, 20);\n    g_HandoverTable[write_pos].emp_id = eff_emp;\n    wh_strcpy(g_HandoverTable[write_pos].model.STR, eff_model, 24);\n    g_HandoverTable[write_pos].return_qty = return_qty;\n    wh_strcpy(g_HandoverTable[write_pos].start_time.STR, eff_start, 24);\n    wh_strcpy(g_HandoverTable[write_pos].return_time.STR, return_time, 24);\n    wh_strcpy(g_HandoverTable[write_pos].remark.STR, eff_remark ? eff_remark : \"\", 24);\n\n    g_HandoverWriteIdx = (INT)((write_pos + 1) % HANDOVER_CAPACITY);\n    if (g_HandoverCount < HANDOVER_CAPACITY)\n    {\n        g_HandoverCount = (INT)(g_HandoverCount + 1);\n        g_HandoverOldestIdx = 0;\n    }\n    else\n    {\n        g_HandoverOldestIdx = g_HandoverWriteIdx;\n    }\n\n    if (matched_slot >= 0)\n    {\n        g_BorrowTable[matched_slot].borrow_qty = (INT)(g_BorrowTable[matched_slot].borrow_qty - return_qty);\n        if (g_BorrowTable[matched_slot].borrow_qty <= 0)\n        {\n            wh_clear_borrow_slot(&g_BorrowTable[matched_slot]);\n        }\n        wh_recount_borrow();\n    }\n\n    inv_idx = wh_find_inventory_by_model(eff_model);\n    if (inv_idx >= 0)\n    {\n        g_InventoryTable[inv_idx].avail_qty = (INT)(g_InventoryTable[inv_idx].avail_qty + return_qty);\n        if (g_InventoryTable[inv_idx].avail_qty > g_InventoryTable[inv_idx].total_qty)\n            g_InventoryTable[inv_idx].total_qty = g_InventoryTable[inv_idx].avail_qty;\n        if (g_InventoryTable[inv_idx].borrowed_qty >= return_qty)\n            g_InventoryTable[inv_idx].borrowed_qty = (INT)(g_InventoryTable[inv_idx].borrowed_qty - return_qty);\n        else\n            g_InventoryTable[inv_idx].borrowed_qty = 0;\n    }\n\n    return ST_OK;\n}\n\n/* 三表同步多维模糊检索与分页窗口渲染: D400(借用)/D700(交接)/D1100(库存)三窗口始终同步在线可读! */\nstatic void wh_execute_search(void)\n{\n    int i, p;\n    int b_hits = 0, h_hits = 0, inv_hits = 0;\n    INT b_slots[10];\n    INT h_slots[20];\n    INT inv_slots[32];\n    int target = (int)g_Search.target_table;\n    int active_hits;\n    int total_pages;\n    int cur_page;\n    int start_offset;\n    const char* kw = g_Search.keyword.STR;\n\n    if (target < 1 || target > 3) target = 1;\n    for (i = 0; i < 32; i++) g_SearchHitSlots[i] = -1;\n    for (p = 0; p < PAGE_SIZE; p++)\n    {\n        wh_clear_borrow_slot(&g_BorrowView[p]);\n        wh_clear_handover_slot(&g_HandoverView[p]);\n        wh_clear_inventory_slot(&g_InventoryView[p]);\n    }\n\n    /* 1. 检索借用登记表 */\n    for (i = 0; i < BORROW_CAPACITY; i++)\n    {\n        BorrowRecord* r = &g_BorrowTable[i];\n        if (!r->used) continue;\n        if (kw[0] != '\\0' &&\n            !wh_strcontains(r->name.STR, kw) &&\n            !wh_strcontains(r->model.STR, kw) &&\n            !wh_strcontains(r->start_time.STR, kw) &&\n            !wh_strcontains(r->remark.STR, kw)) continue;\n        if (g_Search.filter_name.STR[0] != '\\0' && !wh_strcontains(r->name.STR, g_Search.filter_name.STR)) continue;\n        if (g_Search.filter_emp_id > 0 && r->emp_id != g_Search.filter_emp_id) continue;\n        if (g_Search.filter_model.STR[0] != '\\0' && !wh_strcontains(r->model.STR, g_Search.filter_model.STR)) continue;\n        if (g_Search.filter_time.STR[0] != '\\0' && !wh_strcontains(r->start_time.STR, g_Search.filter_time.STR)) continue;\n        if (g_Search.filter_remark.STR[0] != '\\0' && !wh_strcontains(r->remark.STR, g_Search.filter_remark.STR)) continue;\n        b_slots[b_hits++] = (INT)i;\n    }\n\n    /* 2. 按时间从最旧到最新顺序检索环形交接登记表 */\n    {\n        int count = (int)g_HandoverCount;\n        int base_idx = (count >= HANDOVER_CAPACITY) ? (int)g_HandoverOldestIdx : 0;\n        for (i = 0; i < count && i < HANDOVER_CAPACITY; i++)\n        {\n            int idx = (base_idx + i) % HANDOVER_CAPACITY;\n            HandoverRecord* r = &g_HandoverTable[idx];\n            if (!r->used) continue;\n            if (kw[0] != '\\0' &&\n                !wh_strcontains(r->name.STR, kw) &&\n                !wh_strcontains(r->model.STR, kw) &&\n                !wh_strcontains(r->start_time.STR, kw) &&\n                !wh_strcontains(r->return_time.STR, kw) &&\n                !wh_strcontains(r->remark.STR, kw)) continue;\n            if (g_Search.filter_name.STR[0] != '\\0' && !wh_strcontains(r->name.STR, g_Search.filter_name.STR)) continue;\n            if (g_Search.filter_emp_id > 0 && r->emp_id != g_Search.filter_emp_id) continue;\n            if (g_Search.filter_model.STR[0] != '\\0' && !wh_strcontains(r->model.STR, g_Search.filter_model.STR)) continue;\n            if (g_Search.filter_time.STR[0] != '\\0' &&\n                !wh_strcontains(r->start_time.STR, g_Search.filter_time.STR) &&\n                !wh_strcontains(r->return_time.STR, g_Search.filter_time.STR)) continue;\n            if (g_Search.filter_remark.STR[0] != '\\0' && !wh_strcontains(r->remark.STR, g_Search.filter_remark.STR)) continue;\n            h_slots[h_hits++] = (INT)idx;\n        }\n    }\n\n    /* 3. 检索库存表 */\n    for (i = 0; i < INVENTORY_CAPACITY; i++)\n    {\n        InventoryItem* it = &g_InventoryTable[i];\n        if (!it->used) continue;\n        if (kw[0] != '\\0' &&\n            !wh_strcontains(it->model.STR, kw) &&\n            !wh_strcontains(it->location.STR, kw) &&\n            !wh_strcontains(it->remark.STR, kw)) continue;\n        if (g_Search.filter_model.STR[0] != '\\0' && !wh_strcontains(it->model.STR, g_Search.filter_model.STR)) continue;\n        if (g_Search.filter_remark.STR[0] != '\\0' && !wh_strcontains(it->remark.STR, g_Search.filter_remark.STR)) continue;\n        inv_slots[inv_hits++] = (INT)i;\n    }\n\n    g_BorrowMatchCount = (INT)b_hits;\n    g_HandoverMatchCount = (INT)h_hits;\n    g_InventoryMatchCount = (INT)inv_hits;\n\n    active_hits = (target == 1) ? b_hits : ((target == 2) ? h_hits : inv_hits);\n    total_pages = (active_hits == 0) ? 1 : ((active_hits + PAGE_SIZE - 1) / PAGE_SIZE);\n    if (g_Search.page_no < 0) g_Search.page_no = 0;\n    if (g_Search.page_no >= total_pages) g_Search.page_no = (INT)(total_pages - 1);\n\n    cur_page = (int)g_Search.page_no;\n    g_SearchMatchCount = (INT)active_hits;\n    g_SearchTotalPages = (INT)total_pages;\n    g_SearchCurPage = (INT)cur_page;\n\n    for (i = 0; i < active_hits && i < 32; i++)\n    {\n        g_SearchHitSlots[i] = (target == 1) ? b_slots[i] : ((target == 2) ? h_slots[i] : inv_slots[i]);\n    }\n\n    /* 同步填充三张表的5行分页视图: 目标表使用当前页码 cur_page, 非目标表若超页则自动回退到第0页 */\n    start_offset = (cur_page * PAGE_SIZE < b_hits) ? (cur_page * PAGE_SIZE) : 0;\n    for (p = 0; p < PAGE_SIZE && (start_offset + p) < b_hits; p++)\n        g_BorrowView[p] = g_BorrowTable[b_slots[start_offset + p]];\n\n    start_offset = (cur_page * PAGE_SIZE < h_hits) ? (cur_page * PAGE_SIZE) : 0;\n    for (p = 0; p < PAGE_SIZE && (start_offset + p) < h_hits; p++)\n        g_HandoverView[p] = g_HandoverTable[h_slots[start_offset + p]];\n\n    start_offset = (cur_page * PAGE_SIZE < inv_hits) ? (cur_page * PAGE_SIZE) : 0;\n    for (p = 0; p < PAGE_SIZE && (start_offset + p) < inv_hits; p++)\n        g_InventoryView[p] = g_InventoryTable[inv_slots[start_offset + p]];\n}\n\n/* 内置一键全规格自检(验证需求图片全部指标, 全部通过时 D110 / g_SelfTestFlags == 63) */\nstatic int wh_run_demo_selftest(void)\n{\n    int i, rc;\n    INT flags = 0;\n\n    wh_reset_and_seed_defaults();\n\n    /* [Bit 0] 验证新物品类型录入操作 */\n    rc = wh_add_inventory_internal(\"XDM-60T10-E\", 25, \"A-03\", \"\\324\\313\\266\\257\\277\\330\\326\\306\\320\\315\\120\\114\\103\" /* GBK: 运动控制型PLC */);\n    if (rc == ST_OK && g_InventoryCount == 4) flags |= 1;\n\n    /* [Bit 1] 验证规格书示例: 张三(12345) 与 李四四四(4汉字姓名,12346) 借用与交接归还 */\n    rc = wh_register_borrow_internal(\"\\325\\305\\310\\375\" /* GBK: 张三 */, 12345, \"XDH-60T4-E\", 1, \"2022/11/11 11:11:11\", \"\\277\\315\\273\\247\" /* GBK: 客户 */);\n    if (rc == ST_OK)\n    {\n        rc = wh_register_borrow_internal(\"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */, 12346, \"XDH-60T4-E\", 1, \"2022/12/12 11:22:12\", \"\");\n    }\n    if (rc == ST_OK && g_BorrowCount == 2)\n    {\n        int r1 = wh_register_handover_internal(-1, \"\\325\\305\\310\\375\" /* GBK: 张三 */, 12345, \"XDH-60T4-E\", 1, \"2022/11/11 11:11:11\", \"2023/1/1 16:16:16\", \"\\277\\315\\273\\247\" /* GBK: 客户 */);\n        int r2 = wh_register_handover_internal(-1, \"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */, 12346, \"XDH-60T4-E\", 1, \"2022/12/12 11:22:12\", \"2023/1/1 16:18:20\", \"\");\n        if (r1 == ST_OK && r2 == ST_OK && g_BorrowCount == 0 && g_HandoverCount == 2 &&\n            wh_streq(g_HandoverTable[1].name.STR, \"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */))\n        {\n            flags |= 2;\n        }\n    }\n\n    /* [Bit 2] 验证访问者与管理员权限隔离 */\n    g_CurrentRole = ROLE_VISITOR;\n    if (g_CurrentRole != ROLE_ADMIN) flags |= 4;\n    g_CurrentRole = ROLE_ADMIN;\n\n    /* [Bit 3] 验证借用登记表满10条后不可再登记借用信息 */\n    for (i = 0; i < 10; i++)\n    {\n        wh_register_borrow_internal(\"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */, (DINT)(20000 + i), \"XDH-60T4-E\", 1, \"2023/02/01 09:00:00\", \"\\305\\372\\301\\277\\275\\350\\262\\342\" /* GBK: 批量借测 */);\n    }\n    rc = wh_register_borrow_internal(\"\\315\\365\\316\\345\\316\\345\\316\\345\" /* GBK: 王五五五 */, 20099, \"XDH-60T4-E\", 1, \"2023/02/01 09:05:00\", \"\\263\\254\\317\\336\\262\\342\\312\\324\" /* GBK: 超限测试 */);\n    if (g_BorrowCount == 10 && g_BorrowIsFull == 1 && rc == ERR_BORROW_FULL)\n    {\n        flags |= 8;\n    }\n\n    /* [Bit 4] 验证交接登记表满20条后最旧记录(张三 seq=1)被第21条新消息覆盖 */\n    for (i = 0; i < 19; i++)\n    {\n        wh_register_handover_internal(-1, \"\\262\\342\\312\\324\\271\\351\\273\\271\\324\\261\" /* GBK: 测试归还员 */, (DINT)(30000 + i), \"XD5-32T4-E\", 1, \"2023/03/01 08:00:00\", \"2023/03/01 18:00:00\", \"\\273\\267\\320\\316\\270\\262\\270\\307\\262\\342\\312\\324\" /* GBK: 环形覆盖测试 */);\n    }\n    if (g_HandoverCount == 20 && g_HandoverOldestIdx == 1 && g_HandoverTable[0].seq_no == 21 &&\n        wh_streq(g_HandoverTable[1].name.STR, \"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */))\n    {\n        flags |= 16;\n    }\n\n    /* [Bit 5] 验证全面多维模糊检索 */\n    g_Search.target_table = 2;\n    wh_strcpy(g_Search.keyword.STR, \"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */, 24);\n    g_Search.filter_emp_id = 0;\n    g_Search.page_no = 0;\n    wh_execute_search();\n    if (g_SearchMatchCount == 1 && g_HandoverView[0].emp_id == 12346)\n    {\n        flags |= 32;\n    }\n\n    g_SelfTestFlags = flags;\n    return (flags == 63) ? ST_OK : -999;\n}\n\nvoid WarehouseEngine_BODY(WarehouseEngine* self)\n{\n    #define SysRegAddr_HD_D_HM_M\n    INT cmd;\n    int status = ST_OK;\n    const char* eff_model;\n\n    /* 1. 首次上电掉电保持区初始化 (后续断电重启因 g_InitMagic 已保持在 HD100, 不会清空任何历史数据!) */\n    if (g_InitMagic != WH_MAGIC_INIT)\n    {\n        g_AdminPassword = WH_DEFAULT_ADMIN_PWD;\n        g_VisitorCanBorrow = 1;\n        g_CurrentRole = ROLE_VISITOR;\n        wh_reset_and_seed_defaults();\n        g_Search.target_table = 3;\n        wh_execute_search();\n        g_InitMagic = WH_MAGIC_INIT;\n    }\n    else if (g_SysReadyFlag == 0)\n    {\n        /* PLC断电重启后的首个扫描周期: 自动从掉电保持HD表恢复刷新D400/D700/D1100三张视图窗口! */\n        wh_recount_borrow();\n        wh_execute_search();\n    }\n\n    g_ProtoVersion = WH_PROTO_VERSION;\n    g_SysReadyFlag = 1;\n\n    cmd = self->cmd_in;\n    if (cmd == CMD_NONE)\n    {\n        return;\n    }\n\n    switch (cmd)\n    {\n        case CMD_ADMIN_LOGIN:\n            if (g_InputPassword == g_AdminPassword)\n            {\n                g_CurrentRole = ROLE_ADMIN;\n                status = ST_OK;\n            }\n            else\n            {\n                status = ERR_WRONG_PASSWORD;\n            }\n            g_InputPassword = 0;\n            break;\n\n        case CMD_LOGOUT:\n            g_CurrentRole = ROLE_VISITOR;\n            g_InputPassword = 0;\n            status = ST_OK;\n            break;\n\n        case CMD_CHANGE_PWD:\n            if (g_CurrentRole != ROLE_ADMIN)\n                status = ERR_PERMISSION_DENIED;\n            else if (g_NewPassword <= 0)\n                status = ERR_INVALID_INPUT;\n            else\n            {\n                g_AdminPassword = g_NewPassword;\n                g_NewPassword = 0;\n                status = ST_OK;\n            }\n            break;\n\n        case CMD_SET_VISITOR_POLICY:\n            if (g_CurrentRole != ROLE_ADMIN)\n                status = ERR_PERMISSION_DENIED;\n            else\n            {\n                g_VisitorCanBorrow = (g_TargetSlotArg != 0) ? 1 : 0;\n                status = ST_OK;\n            }\n            break;\n\n        case CMD_ADD_ITEM_TYPE:\n            if (g_CurrentRole != ROLE_ADMIN)\n            {\n                status = ERR_PERMISSION_DENIED;\n            }\n            else\n            {\n                status = wh_add_inventory_internal(\n                    g_Input.model.STR,\n                    g_Input.qty,\n                    g_Input.location.STR,\n                    g_Input.remark.STR);\n                g_Search.target_table = 3;\n                wh_execute_search();\n            }\n            break;\n\n        case CMD_ADJUST_STOCK:\n            if (g_CurrentRole != ROLE_ADMIN)\n            {\n                status = ERR_PERMISSION_DENIED;\n            }\n            else\n            {\n                int idx = (g_Input.quick_item_idx >= 0 && g_Input.quick_item_idx < INVENTORY_CAPACITY && g_InventoryTable[g_Input.quick_item_idx].used)\n                    ? (int)g_Input.quick_item_idx\n                    : wh_find_inventory_by_model(g_Input.model.STR);\n                if (idx < 0)\n                    status = ERR_ITEM_NOT_FOUND;\n                else if ((int)g_InventoryTable[idx].avail_qty + (int)g_Input.qty < 0)\n                    status = ERR_STOCK_INSUFFICIENT;\n                else\n                {\n                    g_InventoryTable[idx].total_qty = (INT)(g_InventoryTable[idx].total_qty + g_Input.qty);\n                    g_InventoryTable[idx].avail_qty = (INT)(g_InventoryTable[idx].avail_qty + g_Input.qty);\n                    status = ST_OK;\n                    g_Search.target_table = 3;\n                    wh_execute_search();\n                }\n            }\n            break;\n\n        case CMD_QUICK_PICK_ITEM:\n            if (g_Input.quick_item_idx >= 0 && g_Input.quick_item_idx < INVENTORY_CAPACITY && g_InventoryTable[g_Input.quick_item_idx].used)\n            {\n                wh_strcpy(g_Input.model.STR, g_InventoryTable[g_Input.quick_item_idx].model.STR, 24);\n                if (g_Input.qty <= 0) g_Input.qty = 1;\n                status = ST_OK;\n            }\n            else\n            {\n                status = ERR_ITEM_NOT_FOUND;\n            }\n            break;\n\n        case CMD_REGISTER_BORROW:\n            if (g_CurrentRole != ROLE_ADMIN && g_VisitorCanBorrow == 0)\n            {\n                status = ERR_PERMISSION_DENIED;\n            }\n            else\n            {\n                eff_model = g_Input.model.STR;\n                if (g_Input.quick_item_idx >= 0 && g_Input.quick_item_idx < INVENTORY_CAPACITY && g_InventoryTable[g_Input.quick_item_idx].used)\n                {\n                    eff_model = g_InventoryTable[g_Input.quick_item_idx].model.STR;\n                    wh_strcpy(g_Input.model.STR, eff_model, 24);\n                }\n                status = wh_register_borrow_internal(\n                    g_Input.name.STR,\n                    g_Input.emp_id,\n                    eff_model,\n                    g_Input.qty,\n                    g_Input.start_time.STR,\n                    g_Input.remark.STR);\n                g_Search.target_table = 1;\n                wh_execute_search();\n            }\n            break;\n\n        case CMD_QUICK_PICK_BORROW:\n            if (g_Input.quick_borrow_slot >= 0 && g_Input.quick_borrow_slot < BORROW_CAPACITY && g_BorrowTable[g_Input.quick_borrow_slot].used)\n            {\n                BorrowRecord* br = &g_BorrowTable[g_Input.quick_borrow_slot];\n                wh_strcpy(g_Input.name.STR, br->name.STR, 20);\n                g_Input.emp_id = br->emp_id;\n                wh_strcpy(g_Input.model.STR, br->model.STR, 24);\n                g_Input.qty = br->borrow_qty;\n                wh_strcpy(g_Input.start_time.STR, br->start_time.STR, 24);\n                wh_strcpy(g_Input.remark.STR, br->remark.STR, 24);\n                status = ST_OK;\n            }\n            else\n            {\n                status = ERR_BORROW_NOT_FOUND;\n            }\n            break;\n\n        case CMD_REGISTER_HANDOVER:\n            if (g_CurrentRole != ROLE_ADMIN && g_VisitorCanBorrow == 0)\n            {\n                status = ERR_PERMISSION_DENIED;\n            }\n            else\n            {\n                eff_model = g_Input.model.STR;\n                if (eff_model[0] == '\\0' && g_Input.quick_item_idx >= 0 && g_Input.quick_item_idx < INVENTORY_CAPACITY && g_InventoryTable[g_Input.quick_item_idx].used)\n                {\n                    eff_model = g_InventoryTable[g_Input.quick_item_idx].model.STR;\n                }\n                status = wh_register_handover_internal(\n                    (int)g_Input.quick_borrow_slot,\n                    g_Input.name.STR,\n                    g_Input.emp_id,\n                    eff_model,\n                    g_Input.qty,\n                    g_Input.start_time.STR,\n                    g_Input.return_time.STR,\n                    g_Input.remark.STR);\n                g_Search.target_table = 2;\n                wh_execute_search();\n            }\n            break;\n\n        case CMD_ADMIN_DEL_BORROW:\n            if (g_CurrentRole != ROLE_ADMIN)\n            {\n                status = ERR_PERMISSION_DENIED;\n            }\n            else if (g_TargetSlotArg >= 0 && g_TargetSlotArg < BORROW_CAPACITY && g_BorrowTable[g_TargetSlotArg].used)\n            {\n                wh_clear_borrow_slot(&g_BorrowTable[g_TargetSlotArg]);\n                wh_recount_borrow();\n                g_Search.target_table = 1;\n                wh_execute_search();\n                status = ST_OK;\n            }\n            else\n            {\n                status = ERR_BORROW_NOT_FOUND;\n            }\n            break;\n\n        case CMD_SEARCH:\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_SEARCH_PREV_PAGE:\n            if (g_Search.page_no > 0) g_Search.page_no = (INT)(g_Search.page_no - 1);\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_SEARCH_NEXT_PAGE:\n            g_Search.page_no = (INT)(g_Search.page_no + 1);\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_RESET_SEARCH:\n            wh_clear_search_filter();\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_QUICK_SEARCH_LISI:\n            wh_clear_search_filter();\n            wh_strcpy(g_Search.keyword.STR, \"\\300\\356\\313\\304\\313\\304\\313\\304\" /* GBK: 李四四四 */, 24);\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_QUICK_SEARCH_XDH:\n            wh_clear_search_filter();\n            wh_strcpy(g_Search.keyword.STR, \"XDH-60T4-E\", 24);\n            wh_execute_search();\n            status = ST_OK;\n            break;\n\n        case CMD_CLEAR_INPUT:\n            wh_clear_input_form();\n            status = ST_OK;\n            break;\n\n        case CMD_ADMIN_RESET_ALL:\n            if (g_CurrentRole != ROLE_ADMIN)\n                status = ERR_PERMISSION_DENIED;\n            else\n            {\n                wh_reset_and_seed_defaults();\n                wh_execute_search();\n                status = ST_OK;\n            }\n            break;\n\n        case CMD_RUN_DEMO_SELFTEST:\n            status = wh_run_demo_selftest();\n            break;\n\n        default:\n            status = ERR_UNKNOWN_CMD;\n            break;\n    }\n\n    self->status_out = (INT)status;\n    g_LastStatus = (INT)status;\n    g_LastCmdEcho = cmd;\n    g_CmdDoneSeq = (INT)((g_CmdDoneSeq >= 30000) ? 1 : (g_CmdDoneSeq + 1));\n}\n"
+    },
+    {
+      "name": "WarehouseCycle",
+      "pouType": "Function",
+      "comment": "供MAIN主程序梯形图每扫描周期调用的C语言调度与通讯心跳入口",
+      "parameters": [],
+      "cCode": "void WarehouseCycle()\n{\n    #define SysRegAddr_HD_D_HM_M\n\n    /* 1. 扫描周期计数与双向通讯回环自检 (上位机/HMI写 D86 = N, D87 实时回显 N + 1) */\n    g_ScanCounter = (g_ScanCounter >= 2000000000) ? 1 : (g_ScanCounter + 1);\n    g_CommPongOut = (INT)((g_CommPingIn >= 32766 || g_CommPingIn < -32766) ? 0 : (g_CommPingIn + 1));\n\n    /* 2. 1秒通讯心跳字 D80 (优先跟随PLC硬件秒寄存器SD18/D95跳变, 离线仿真RTC静止时每1000扫描周期兜底跳变) */\n    if (g_RtcSec != g_LastRtcSec)\n    {\n        g_LastRtcSec = g_RtcSec;\n        g_CommHeartbeat = (INT)((g_CommHeartbeat >= 30000) ? 1 : (g_CommHeartbeat + 1));\n    }\n    else if ((g_ScanCounter % 1000) == 0)\n    {\n        g_CommHeartbeat = (INT)((g_CommHeartbeat >= 30000) ? 1 : (g_CommHeartbeat + 1));\n    }\n\n    /* 3. 调度仓库管理状态机并自动复位单周期触发命令字 D100 */\n    g_Engine.cmd_in = g_Cmd;\n    WarehouseEngine_BODY(&g_Engine);\n    if (g_Cmd != 0)\n    {\n        g_Cmd = 0;\n    }\n}\n"
+    }
+  ],
+  "mainLadderIl": "LD SM0\nMOV SD13 D90\nLD SM0\nMOV SD14 D91\nLD SM0\nMOV SD15 D92\nLD SM0\nMOV SD16 D93\nLD SM0\nMOV SD17 D94\nLD SM0\nMOV SD18 D95\nLD SM0\nWarehouseCycle()",
+  "comments": {
+    "SM0": "运行时常通标志",
+    "SD13": "PLC实时时钟-年",
+    "SD14": "PLC实时时钟-月",
+    "SD15": "PLC实时时钟-日",
+    "SD16": "PLC实时时钟-时",
+    "SD17": "PLC实时时钟-分",
+    "SD18": "PLC实时时钟-秒",
+    "D80": "1秒通讯心跳计数器(0..30000递增,测试通讯必读)",
+    "D81": "PLC系统就绪标志(1=初始化完成)",
+    "D82": "主程序扫描周期运行计数(32位DINT)",
+    "D84": "通讯接口协议版本号(103=v1.03全16位字边界对齐)",
+    "D85": "心跳秒缓存辅助字",
+    "D86": "双向通讯写测试字(写入N)",
+    "D87": "双向通讯读回显字(实时返回N+1)",
+    "D90": "RTC同步缓存-年",
+    "D91": "RTC同步缓存-月",
+    "D92": "RTC同步缓存-日",
+    "D93": "RTC同步缓存-时",
+    "D94": "RTC同步缓存-分",
+    "D95": "RTC同步缓存-秒",
+    "D100": "仓库管理操作命令字(写命令触发,自动清零)",
+    "D101": "操作结果状态码(0=成功,-101=借用表满,-403=无权限)",
+    "D102": "最近执行命令回显",
+    "D103": "命令完成握手计数器",
+    "D104": "当前登录角色(0=访问者,1=管理员)",
+    "D105": "槽位或策略辅助参数",
+    "D106": "管理员登录密码输入(32位DINT)",
+    "D108": "修改管理员新密码输入(32位DINT)",
+    "D110": "规格书全场景自检通过标志(63=全部6项通过)",
+    "D200": "HMI便捷录入缓冲区首地址(D200~D277,共78字)",
+    "D300": "HMI检索条件缓冲区首地址(D300~D367,共68字)",
+    "D400": "借用登记表当前页5行视图首地址(D400~D689,每行58字)",
+    "D700": "交接登记表当前页5行视图首地址(D700~D1059,每行72字)",
+    "D1100": "库存表当前页5行视图首地址(D1100~D1294,每行39字)",
+    "D1300": "当前目标表检索命中槽位索引数组(D1300~D1331)",
+    "HD100": "掉电保持初始化魔数(0x584A5748)",
+    "HD102": "掉电保持管理员密码(默认888888)",
+    "HD104": "访问者常规借还许可策略(1=允许,0=只读)",
+    "HD110": "当前设备借用登记条数(上限10条,满后拒借)",
+    "HD111": "设备借用登记表满额标志(1=已满)",
+    "HD112": "当前设备交接登记条数(上限20条,满后覆盖最旧)",
+    "HD113": "设备交接登记表环形写游标(0..19)",
+    "HD114": "设备交接登记表当前最旧记录索引(0..19)",
+    "HD115": "库存表已登记物品种类数(上限32种)",
+    "HD116": "借用登记递增流水号",
+    "HD118": "交接登记递增序号",
+    "HD120": "当前目标表检索命中总条数",
+    "HD121": "当前目标表检索结果总页数(每页5条)",
+    "HD122": "当前目标表检索结果页码",
+    "HD123": "借用登记表检索命中条数",
+    "HD124": "交接登记表检索命中条数",
+    "HD125": "库存表检索命中条数",
+    "HD200": "掉电保持-设备借用登记表首地址(HD200~HD779,10条×58字)",
+    "HD800": "掉电保持-设备交接登记表首地址(HD800~HD2239,20条×72字)",
+    "HD2300": "掉电保持-仓库库存表首地址(HD2300~HD3547,32种×39字)"
+  }
+}

@@ -1,0 +1,4980 @@
+{
+  "projectPath": "./warehouse_management_hmi.txp",
+  "panelModel": "TD765",
+  "title": "信捷高级语言仓库管理系统_TD触摸屏工程",
+  "orientation": "horizontal",
+  "plcProtocol": "both",
+  "defaultPort": "serial",
+  "plcBaudRate": 19200,
+  "plcStation": 1,
+  "plcIp": "192.168.6.6",
+  "plcTcpPort": 502,
+  "hmiIp": "192.168.6.10",
+  "adminPassword": 888888,
+  "startupScreen": 1,
+  "screens": [
+    {
+      "screenNo": 1,
+      "name": "借用登记与借用表",
+      "bgColor": "#EEF2F6",
+      "widgets": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 800,
+          "h": 40,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "label",
+          "x": 10,
+          "y": 5,
+          "w": 266,
+          "h": 30,
+          "text": "信捷仓库借用/交接管理系统 (TD屏)",
+          "fgColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 278,
+          "y": 7,
+          "w": 38,
+          "h": 26,
+          "text": "心跳:",
+          "fgColor": "#CBD5E1",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 7,
+          "w": 58,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bgColor": "#0F172A",
+          "fgColor": "#38BDF8",
+          "borderColor": "#334155",
+          "fontSize": 13,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 380,
+          "y": 6,
+          "w": 126,
+          "h": 28,
+          "address": "D104",
+          "fontSize": 13,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "身份: 访问者",
+              "bgColor": "#475569",
+              "fgColor": "#F8FAFC"
+            },
+            {
+              "value": 1,
+              "text": "身份: 管理员",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "multistate_text",
+          "x": 512,
+          "y": 6,
+          "w": 280,
+          "h": 28,
+          "address": "D101",
+          "fontSize": 12,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "状态: 就绪 / 操作成功 (0)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -101,
+              "text": "拒借: 借用表已满10条 (-101)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -102,
+              "text": "错误: 库存无此物品型号 (-102)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -103,
+              "text": "错误: 可借库存数量不足 (-103)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -104,
+              "text": "错误: 姓名/型号/数量无效 (-104)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -105,
+              "text": "提示: 该物品型号已存在 (-105)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -106,
+              "text": "错误: 库存种类已满32种 (-106)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -107,
+              "text": "错误: 未找到在借单/超量 (-107)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -201,
+              "text": "登录失败: 管理员密码错误 (-201)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -403,
+              "text": "权限拦截: 需管理员登录 (-403)",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -500,
+              "text": "错误: 未知命令码 (-500)",
+              "bgColor": "#7F1D1D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 438,
+          "w": 800,
+          "h": 42,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "nav_button",
+          "x": 10,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[1] 借用登记表",
+          "targetScreen": 1,
+          "active": true,
+          "fillColor": "#EA580C",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 168,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[2] 交接登记表",
+          "targetScreen": 2,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 326,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[3] 库存与新录入",
+          "targetScreen": 3,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 484,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[4] 全面模糊检索",
+          "targetScreen": 4,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 642,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[5] 权限与联调",
+          "targetScreen": 5,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "card",
+          "x": 6,
+          "y": 45,
+          "w": 236,
+          "h": 387,
+          "title": "便捷借用登记 (方便录入)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#1E3A5F",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 78,
+          "w": 56,
+          "h": 24,
+          "text": "库存序号",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 69,
+          "y": 78,
+          "w": 54,
+          "h": 25,
+          "address": "D200",
+          "min": -1,
+          "max": 31,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 127,
+          "y": 78,
+          "w": 109,
+          "h": 25,
+          "label": "一键带出型号",
+          "address": "D100",
+          "value": 12,
+          "fillColor": "#0284C7",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 111,
+          "w": 58,
+          "h": 25,
+          "text": "借用姓名*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "string_input",
+          "x": 70,
+          "y": 111,
+          "w": 166,
+          "h": 25,
+          "address": "D202",
+          "wordLength": 11,
+          "displayBytes": 16,
+          "allowChinese": true,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 144,
+          "w": 58,
+          "h": 25,
+          "text": "员工工号*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 70,
+          "y": 144,
+          "w": 166,
+          "h": 25,
+          "address": "D214",
+          "dataType": "DINT",
+          "min": 0,
+          "max": 99999999,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 177,
+          "w": 58,
+          "h": 25,
+          "text": "物品型号*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "string_input",
+          "x": 70,
+          "y": 177,
+          "w": 166,
+          "h": 25,
+          "address": "D216",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": false,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 210,
+          "w": 58,
+          "h": 25,
+          "text": "借用数量*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 70,
+          "y": 210,
+          "w": 166,
+          "h": 25,
+          "address": "D229",
+          "min": 1,
+          "max": 9999,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 243,
+          "w": 58,
+          "h": 25,
+          "text": "开始时间",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 70,
+          "y": 243,
+          "w": 166,
+          "h": 25,
+          "address": "D230",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "allowChinese": false,
+          "fontSize": 11
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 276,
+          "w": 58,
+          "h": 25,
+          "text": "借用备注",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 70,
+          "y": 276,
+          "w": 166,
+          "h": 25,
+          "address": "D265",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": true,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 11,
+          "y": 305,
+          "w": 226,
+          "h": 20,
+          "text": "注: 时间留空自动取PLC时钟; 姓名支持>=4汉字",
+          "fgColor": "#64748B",
+          "fontSize": 11
+        },
+        {
+          "type": "write_button",
+          "x": 11,
+          "y": 330,
+          "w": 144,
+          "h": 36,
+          "label": "确认借用登记",
+          "address": "D100",
+          "value": 20,
+          "fillColor": "#16A34A",
+          "fontSize": 14
+        },
+        {
+          "type": "write_button",
+          "x": 161,
+          "y": 330,
+          "w": 75,
+          "h": 36,
+          "label": "清空",
+          "address": "D100",
+          "value": 40,
+          "fillColor": "#64748B",
+          "fontSize": 13
+        },
+        {
+          "type": "multistate_text",
+          "x": 11,
+          "y": 376,
+          "w": 225,
+          "h": 28,
+          "address": "HD111",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 0,
+              "text": "借用容量正常 (<10条可借)",
+              "bgColor": "#0369A1",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 1,
+              "text": "借用已满10条: 严格禁止新借!",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 246,
+          "y": 45,
+          "w": 548,
+          "h": 387,
+          "title": "设备借用登记表 (掉电保持 HD200 · 至少10条 · 满后不可再借)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#1E3A5F",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 254,
+          "y": 78,
+          "w": 62,
+          "h": 24,
+          "text": "在借条数:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 78,
+          "w": 42,
+          "h": 24,
+          "address": "HD110",
+          "digits": 2,
+          "bold": true,
+          "fgColor": "#1D4ED8"
+        },
+        {
+          "type": "label",
+          "x": 360,
+          "y": 78,
+          "w": 40,
+          "h": 24,
+          "text": "/10条",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 404,
+          "y": 78,
+          "w": 60,
+          "h": 24,
+          "text": "检索命中:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 464,
+          "y": 78,
+          "w": 40,
+          "h": 24,
+          "address": "HD123",
+          "digits": 2
+        },
+        {
+          "type": "write_button",
+          "x": 514,
+          "y": 77,
+          "w": 86,
+          "h": 26,
+          "label": "第1页(1-5)",
+          "fillColor": "#334155",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 1
+            },
+            {
+              "address": "D367",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 604,
+          "y": 77,
+          "w": 88,
+          "h": 26,
+          "label": "第2页(6-10)",
+          "fillColor": "#334155",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 1
+            },
+            {
+              "address": "D367",
+              "value": 1
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 696,
+          "y": 77,
+          "w": 92,
+          "h": 26,
+          "label": "全表刷新",
+          "fillColor": "#0284C7",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 1
+            },
+            {
+              "address": "D100",
+              "value": 33
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 250,
+          "y": 109,
+          "w": 540,
+          "h": 26,
+          "fillColor": "#334155",
+          "borderColor": "#1E293B"
+        },
+        {
+          "type": "label",
+          "x": 250,
+          "y": 110,
+          "w": 36,
+          "h": 24,
+          "text": "单号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 288,
+          "y": 110,
+          "w": 72,
+          "h": 24,
+          "text": "借用姓名",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 362,
+          "y": 110,
+          "w": 52,
+          "h": 24,
+          "text": "工号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 416,
+          "y": 110,
+          "w": 102,
+          "h": 24,
+          "text": "物品型号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 520,
+          "y": 110,
+          "w": 32,
+          "h": 24,
+          "text": "数",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 554,
+          "y": 110,
+          "w": 166,
+          "h": 24,
+          "text": "借用开始时间",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 722,
+          "y": 110,
+          "w": 68,
+          "h": 24,
+          "text": "备注",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "numeric_display",
+          "x": 250,
+          "y": 140,
+          "w": 36,
+          "h": 48,
+          "address": "D402",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 288,
+          "y": 140,
+          "w": 72,
+          "h": 48,
+          "address": "D404",
+          "wordLength": 11,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 362,
+          "y": 140,
+          "w": 52,
+          "h": 48,
+          "address": "D416",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 416,
+          "y": 140,
+          "w": 102,
+          "h": 48,
+          "address": "D418",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 520,
+          "y": 140,
+          "w": 32,
+          "h": 48,
+          "address": "D431",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 554,
+          "y": 140,
+          "w": 166,
+          "h": 48,
+          "address": "D432",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 722,
+          "y": 140,
+          "w": 68,
+          "h": 48,
+          "address": "D445",
+          "wordLength": 13,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 250,
+          "y": 196,
+          "w": 36,
+          "h": 48,
+          "address": "D460",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 288,
+          "y": 196,
+          "w": 72,
+          "h": 48,
+          "address": "D462",
+          "wordLength": 11,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 362,
+          "y": 196,
+          "w": 52,
+          "h": 48,
+          "address": "D474",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 416,
+          "y": 196,
+          "w": 102,
+          "h": 48,
+          "address": "D476",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 520,
+          "y": 196,
+          "w": 32,
+          "h": 48,
+          "address": "D489",
+          "digits": 3,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 554,
+          "y": 196,
+          "w": 166,
+          "h": 48,
+          "address": "D490",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 722,
+          "y": 196,
+          "w": 68,
+          "h": 48,
+          "address": "D503",
+          "wordLength": 13,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 250,
+          "y": 252,
+          "w": 36,
+          "h": 48,
+          "address": "D518",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 288,
+          "y": 252,
+          "w": 72,
+          "h": 48,
+          "address": "D520",
+          "wordLength": 11,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 362,
+          "y": 252,
+          "w": 52,
+          "h": 48,
+          "address": "D532",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 416,
+          "y": 252,
+          "w": 102,
+          "h": 48,
+          "address": "D534",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 520,
+          "y": 252,
+          "w": 32,
+          "h": 48,
+          "address": "D547",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 554,
+          "y": 252,
+          "w": 166,
+          "h": 48,
+          "address": "D548",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 722,
+          "y": 252,
+          "w": 68,
+          "h": 48,
+          "address": "D561",
+          "wordLength": 13,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 250,
+          "y": 308,
+          "w": 36,
+          "h": 48,
+          "address": "D576",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 288,
+          "y": 308,
+          "w": 72,
+          "h": 48,
+          "address": "D578",
+          "wordLength": 11,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 362,
+          "y": 308,
+          "w": 52,
+          "h": 48,
+          "address": "D590",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 416,
+          "y": 308,
+          "w": 102,
+          "h": 48,
+          "address": "D592",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 520,
+          "y": 308,
+          "w": 32,
+          "h": 48,
+          "address": "D605",
+          "digits": 3,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 554,
+          "y": 308,
+          "w": 166,
+          "h": 48,
+          "address": "D606",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 722,
+          "y": 308,
+          "w": 68,
+          "h": 48,
+          "address": "D619",
+          "wordLength": 13,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 250,
+          "y": 364,
+          "w": 36,
+          "h": 48,
+          "address": "D634",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 288,
+          "y": 364,
+          "w": 72,
+          "h": 48,
+          "address": "D636",
+          "wordLength": 11,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 362,
+          "y": 364,
+          "w": 52,
+          "h": 48,
+          "address": "D648",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 416,
+          "y": 364,
+          "w": 102,
+          "h": 48,
+          "address": "D650",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 520,
+          "y": 364,
+          "w": 32,
+          "h": 48,
+          "address": "D663",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 554,
+          "y": 364,
+          "w": 166,
+          "h": 48,
+          "address": "D664",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 722,
+          "y": 364,
+          "w": 68,
+          "h": 48,
+          "address": "D677",
+          "wordLength": 13,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        }
+      ]
+    },
+    {
+      "screenNo": 2,
+      "name": "归还交接与交接表",
+      "bgColor": "#EEF2F6",
+      "widgets": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 800,
+          "h": 40,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "label",
+          "x": 10,
+          "y": 5,
+          "w": 266,
+          "h": 30,
+          "text": "信捷仓库借用/交接管理系统 (TD屏)",
+          "fgColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 278,
+          "y": 7,
+          "w": 38,
+          "h": 26,
+          "text": "心跳:",
+          "fgColor": "#CBD5E1",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 7,
+          "w": 58,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bgColor": "#0F172A",
+          "fgColor": "#38BDF8",
+          "borderColor": "#334155",
+          "fontSize": 13,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 380,
+          "y": 6,
+          "w": 126,
+          "h": 28,
+          "address": "D104",
+          "fontSize": 13,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "身份: 访问者",
+              "bgColor": "#475569",
+              "fgColor": "#F8FAFC"
+            },
+            {
+              "value": 1,
+              "text": "身份: 管理员",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "multistate_text",
+          "x": 512,
+          "y": 6,
+          "w": 280,
+          "h": 28,
+          "address": "D101",
+          "fontSize": 12,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "状态: 就绪 / 操作成功 (0)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -101,
+              "text": "拒借: 借用表已满10条 (-101)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -102,
+              "text": "错误: 库存无此物品型号 (-102)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -103,
+              "text": "错误: 可借库存数量不足 (-103)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -104,
+              "text": "错误: 姓名/型号/数量无效 (-104)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -105,
+              "text": "提示: 该物品型号已存在 (-105)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -106,
+              "text": "错误: 库存种类已满32种 (-106)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -107,
+              "text": "错误: 未找到在借单/超量 (-107)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -201,
+              "text": "登录失败: 管理员密码错误 (-201)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -403,
+              "text": "权限拦截: 需管理员登录 (-403)",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -500,
+              "text": "错误: 未知命令码 (-500)",
+              "bgColor": "#7F1D1D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 438,
+          "w": 800,
+          "h": 42,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "nav_button",
+          "x": 10,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[1] 借用登记表",
+          "targetScreen": 1,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 168,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[2] 交接登记表",
+          "targetScreen": 2,
+          "active": true,
+          "fillColor": "#EA580C",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 326,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[3] 库存与新录入",
+          "targetScreen": 3,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 484,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[4] 全面模糊检索",
+          "targetScreen": 4,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 642,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[5] 权限与联调",
+          "targetScreen": 5,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "card",
+          "x": 8,
+          "y": 45,
+          "w": 784,
+          "h": 114,
+          "title": "便捷归还与交接登记 (输入在借槽位0-9一键带出原借单，归还时间留空自动取PLC时钟)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#0F5156",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 14,
+          "y": 78,
+          "w": 78,
+          "h": 24,
+          "text": "在借槽位0-9:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 94,
+          "y": 78,
+          "w": 46,
+          "h": 24,
+          "address": "D201",
+          "min": -1,
+          "max": 9,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 144,
+          "y": 78,
+          "w": 100,
+          "h": 24,
+          "label": "一键带出借单",
+          "address": "D100",
+          "value": 21,
+          "fillColor": "#0284C7",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 252,
+          "y": 78,
+          "w": 38,
+          "h": 24,
+          "text": "姓名:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 290,
+          "y": 78,
+          "w": 96,
+          "h": 24,
+          "address": "D202",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "allowChinese": true,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 392,
+          "y": 78,
+          "w": 38,
+          "h": 24,
+          "text": "工号:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 430,
+          "y": 78,
+          "w": 76,
+          "h": 24,
+          "address": "D214",
+          "dataType": "DINT",
+          "min": 0,
+          "max": 99999999,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 512,
+          "y": 78,
+          "w": 38,
+          "h": 24,
+          "text": "型号:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 550,
+          "y": 78,
+          "w": 128,
+          "h": 24,
+          "address": "D216",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "allowChinese": false,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 684,
+          "y": 78,
+          "w": 44,
+          "h": 24,
+          "text": "归还数:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 730,
+          "y": 78,
+          "w": 54,
+          "h": 24,
+          "address": "D229",
+          "min": 1,
+          "max": 9999,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 14,
+          "y": 114,
+          "w": 38,
+          "h": 24,
+          "text": "借时:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 52,
+          "y": 114,
+          "w": 168,
+          "h": 24,
+          "address": "D230",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "allowChinese": false,
+          "fontSize": 10
+        },
+        {
+          "type": "label",
+          "x": 224,
+          "y": 114,
+          "w": 38,
+          "h": 24,
+          "text": "还时:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 262,
+          "y": 114,
+          "w": 168,
+          "h": 24,
+          "address": "D243",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "allowChinese": false,
+          "fontSize": 10
+        },
+        {
+          "type": "label",
+          "x": 436,
+          "y": 114,
+          "w": 38,
+          "h": 24,
+          "text": "备注:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 474,
+          "y": 114,
+          "w": 114,
+          "h": 24,
+          "address": "D265",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "allowChinese": true,
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 594,
+          "y": 110,
+          "w": 128,
+          "h": 32,
+          "label": "确认归还交接",
+          "address": "D100",
+          "value": 22,
+          "fillColor": "#16A34A",
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 726,
+          "y": 110,
+          "w": 58,
+          "h": 32,
+          "label": "清空",
+          "address": "D100",
+          "value": 40,
+          "fillColor": "#64748B",
+          "fontSize": 12
+        },
+        {
+          "type": "card",
+          "x": 8,
+          "y": 164,
+          "w": 784,
+          "h": 268,
+          "title": "设备交接登记表 (掉电保持 HD800 · 至少20条 · 存满后最旧信息自动被新消息覆盖)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#0F5156",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 195,
+          "w": 62,
+          "h": 22,
+          "text": "已存交接:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 80,
+          "y": 195,
+          "w": 40,
+          "h": 22,
+          "address": "HD112",
+          "digits": 2,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "label",
+          "x": 122,
+          "y": 195,
+          "w": 40,
+          "h": 22,
+          "text": "/20条",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 168,
+          "y": 195,
+          "w": 74,
+          "h": 22,
+          "text": "最旧覆盖位:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 244,
+          "y": 195,
+          "w": 36,
+          "h": 22,
+          "address": "HD114",
+          "digits": 2
+        },
+        {
+          "type": "label",
+          "x": 286,
+          "y": 195,
+          "w": 46,
+          "h": 22,
+          "text": "当前页:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 334,
+          "y": 195,
+          "w": 32,
+          "h": 22,
+          "address": "HD122",
+          "digits": 2
+        },
+        {
+          "type": "write_button",
+          "x": 376,
+          "y": 194,
+          "w": 52,
+          "h": 24,
+          "label": "第1页",
+          "fillColor": "#334155",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D367",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 432,
+          "y": 194,
+          "w": 52,
+          "h": 24,
+          "label": "第2页",
+          "fillColor": "#334155",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D367",
+              "value": 1
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 488,
+          "y": 194,
+          "w": 52,
+          "h": 24,
+          "label": "第3页",
+          "fillColor": "#334155",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D367",
+              "value": 2
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 544,
+          "y": 194,
+          "w": 52,
+          "h": 24,
+          "label": "第4页",
+          "fillColor": "#334155",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D367",
+              "value": 3
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 604,
+          "y": 194,
+          "w": 56,
+          "h": 24,
+          "label": "上一页",
+          "fillColor": "#475569",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D100",
+              "value": 31
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 664,
+          "y": 194,
+          "w": 56,
+          "h": 24,
+          "label": "下一页",
+          "fillColor": "#475569",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D100",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 724,
+          "y": 194,
+          "w": 60,
+          "h": 24,
+          "label": "全表",
+          "fillColor": "#0284C7",
+          "fontSize": 11,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D100",
+              "value": 33
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 14,
+          "y": 222,
+          "w": 772,
+          "h": 24,
+          "fillColor": "#0F5156",
+          "borderColor": "#0F5156"
+        },
+        {
+          "type": "label",
+          "x": 14,
+          "y": 223,
+          "w": 38,
+          "h": 22,
+          "text": "序号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 54,
+          "y": 223,
+          "w": 84,
+          "h": 22,
+          "text": "姓名",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 140,
+          "y": 223,
+          "w": 58,
+          "h": 22,
+          "text": "工号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 200,
+          "y": 223,
+          "w": 114,
+          "h": 22,
+          "text": "物品型号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 316,
+          "y": 223,
+          "w": 40,
+          "h": 22,
+          "text": "归还",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 358,
+          "y": 223,
+          "w": 168,
+          "h": 22,
+          "text": "借用开始时间",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 528,
+          "y": 223,
+          "w": 168,
+          "h": 22,
+          "text": "归还时间",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 698,
+          "y": 223,
+          "w": 88,
+          "h": 22,
+          "text": "备注",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "numeric_display",
+          "x": 14,
+          "y": 250,
+          "w": 38,
+          "h": 31,
+          "address": "D702",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 54,
+          "y": 250,
+          "w": 84,
+          "h": 31,
+          "address": "D704",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 140,
+          "y": 250,
+          "w": 58,
+          "h": 31,
+          "address": "D716",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 200,
+          "y": 250,
+          "w": 114,
+          "h": 31,
+          "address": "D718",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 250,
+          "w": 40,
+          "h": 31,
+          "address": "D731",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "string_display",
+          "x": 358,
+          "y": 250,
+          "w": 168,
+          "h": 31,
+          "address": "D732",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 528,
+          "y": 250,
+          "w": 168,
+          "h": 31,
+          "address": "D745",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 698,
+          "y": 250,
+          "w": 88,
+          "h": 31,
+          "address": "D758",
+          "wordLength": 13,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 14,
+          "y": 285,
+          "w": 38,
+          "h": 31,
+          "address": "D774",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 54,
+          "y": 285,
+          "w": 84,
+          "h": 31,
+          "address": "D776",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 140,
+          "y": 285,
+          "w": 58,
+          "h": 31,
+          "address": "D788",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 200,
+          "y": 285,
+          "w": 114,
+          "h": 31,
+          "address": "D790",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 285,
+          "w": 40,
+          "h": 31,
+          "address": "D803",
+          "digits": 3,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "string_display",
+          "x": 358,
+          "y": 285,
+          "w": 168,
+          "h": 31,
+          "address": "D804",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 528,
+          "y": 285,
+          "w": 168,
+          "h": 31,
+          "address": "D817",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 698,
+          "y": 285,
+          "w": 88,
+          "h": 31,
+          "address": "D830",
+          "wordLength": 13,
+          "displayBytes": 10,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 14,
+          "y": 320,
+          "w": 38,
+          "h": 31,
+          "address": "D846",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 54,
+          "y": 320,
+          "w": 84,
+          "h": 31,
+          "address": "D848",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 140,
+          "y": 320,
+          "w": 58,
+          "h": 31,
+          "address": "D860",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 200,
+          "y": 320,
+          "w": 114,
+          "h": 31,
+          "address": "D862",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 320,
+          "w": 40,
+          "h": 31,
+          "address": "D875",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "string_display",
+          "x": 358,
+          "y": 320,
+          "w": 168,
+          "h": 31,
+          "address": "D876",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 528,
+          "y": 320,
+          "w": 168,
+          "h": 31,
+          "address": "D889",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 698,
+          "y": 320,
+          "w": 88,
+          "h": 31,
+          "address": "D902",
+          "wordLength": 13,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 14,
+          "y": 355,
+          "w": 38,
+          "h": 31,
+          "address": "D918",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 54,
+          "y": 355,
+          "w": 84,
+          "h": 31,
+          "address": "D920",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 140,
+          "y": 355,
+          "w": 58,
+          "h": 31,
+          "address": "D932",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 200,
+          "y": 355,
+          "w": 114,
+          "h": 31,
+          "address": "D934",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 355,
+          "w": 40,
+          "h": 31,
+          "address": "D947",
+          "digits": 3,
+          "bgColor": "#F8FAFC",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "string_display",
+          "x": 358,
+          "y": 355,
+          "w": 168,
+          "h": 31,
+          "address": "D948",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 528,
+          "y": 355,
+          "w": 168,
+          "h": 31,
+          "address": "D961",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#F8FAFC",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 698,
+          "y": 355,
+          "w": 88,
+          "h": 31,
+          "address": "D974",
+          "wordLength": 13,
+          "displayBytes": 10,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 14,
+          "y": 390,
+          "w": 38,
+          "h": 31,
+          "address": "D990",
+          "dataType": "DINT",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 54,
+          "y": 390,
+          "w": 84,
+          "h": 31,
+          "address": "D992",
+          "wordLength": 11,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "align": "center",
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 140,
+          "y": 390,
+          "w": 58,
+          "h": 31,
+          "address": "D1004",
+          "dataType": "DINT",
+          "digits": 6,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 200,
+          "y": 390,
+          "w": 114,
+          "h": 31,
+          "address": "D1006",
+          "wordLength": 13,
+          "displayBytes": 12,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 390,
+          "w": 40,
+          "h": 31,
+          "address": "D1019",
+          "digits": 3,
+          "bgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "string_display",
+          "x": 358,
+          "y": 390,
+          "w": 168,
+          "h": 31,
+          "address": "D1020",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 528,
+          "y": 390,
+          "w": 168,
+          "h": 31,
+          "address": "D1033",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "bgColor": "#FFFFFF",
+          "fontSize": 10
+        },
+        {
+          "type": "string_display",
+          "x": 698,
+          "y": 390,
+          "w": 88,
+          "h": 31,
+          "address": "D1046",
+          "wordLength": 13,
+          "displayBytes": 10,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        }
+      ]
+    },
+    {
+      "screenNo": 3,
+      "name": "库存总览与新物料录入",
+      "bgColor": "#EEF2F6",
+      "widgets": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 800,
+          "h": 40,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "label",
+          "x": 10,
+          "y": 5,
+          "w": 266,
+          "h": 30,
+          "text": "信捷仓库借用/交接管理系统 (TD屏)",
+          "fgColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 278,
+          "y": 7,
+          "w": 38,
+          "h": 26,
+          "text": "心跳:",
+          "fgColor": "#CBD5E1",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 7,
+          "w": 58,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bgColor": "#0F172A",
+          "fgColor": "#38BDF8",
+          "borderColor": "#334155",
+          "fontSize": 13,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 380,
+          "y": 6,
+          "w": 126,
+          "h": 28,
+          "address": "D104",
+          "fontSize": 13,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "身份: 访问者",
+              "bgColor": "#475569",
+              "fgColor": "#F8FAFC"
+            },
+            {
+              "value": 1,
+              "text": "身份: 管理员",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "multistate_text",
+          "x": 512,
+          "y": 6,
+          "w": 280,
+          "h": 28,
+          "address": "D101",
+          "fontSize": 12,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "状态: 就绪 / 操作成功 (0)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -101,
+              "text": "拒借: 借用表已满10条 (-101)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -102,
+              "text": "错误: 库存无此物品型号 (-102)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -103,
+              "text": "错误: 可借库存数量不足 (-103)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -104,
+              "text": "错误: 姓名/型号/数量无效 (-104)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -105,
+              "text": "提示: 该物品型号已存在 (-105)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -106,
+              "text": "错误: 库存种类已满32种 (-106)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -107,
+              "text": "错误: 未找到在借单/超量 (-107)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -201,
+              "text": "登录失败: 管理员密码错误 (-201)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -403,
+              "text": "权限拦截: 需管理员登录 (-403)",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -500,
+              "text": "错误: 未知命令码 (-500)",
+              "bgColor": "#7F1D1D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 438,
+          "w": 800,
+          "h": 42,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "nav_button",
+          "x": 10,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[1] 借用登记表",
+          "targetScreen": 1,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 168,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[2] 交接登记表",
+          "targetScreen": 2,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 326,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[3] 库存与新录入",
+          "targetScreen": 3,
+          "active": true,
+          "fillColor": "#EA580C",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 484,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[4] 全面模糊检索",
+          "targetScreen": 4,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 642,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[5] 权限与联调",
+          "targetScreen": 5,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "card",
+          "x": 8,
+          "y": 45,
+          "w": 244,
+          "h": 387,
+          "title": "新物品类型录入 / 调库 (管理员)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#3B276B",
+          "radius": 5
+        },
+        {
+          "type": "multistate_text",
+          "x": 16,
+          "y": 78,
+          "w": 228,
+          "h": 26,
+          "address": "D104",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 0,
+              "text": "当前访问者: 只读查看 (禁录入)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 1,
+              "text": "当前管理员: 可新增物品与调库",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 116,
+          "w": 66,
+          "h": 25,
+          "text": "物品型号*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "string_input",
+          "x": 84,
+          "y": 116,
+          "w": 160,
+          "h": 25,
+          "address": "D216",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": false,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 152,
+          "w": 66,
+          "h": 25,
+          "text": "入库数量*",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 84,
+          "y": 152,
+          "w": 160,
+          "h": 25,
+          "address": "D229",
+          "min": -9999,
+          "max": 9999,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 188,
+          "w": 66,
+          "h": 25,
+          "text": "库位编号",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 84,
+          "y": 188,
+          "w": 160,
+          "h": 25,
+          "address": "D256",
+          "wordLength": 9,
+          "displayBytes": 14,
+          "allowChinese": false,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 224,
+          "w": 66,
+          "h": 25,
+          "text": "物料备注",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 84,
+          "y": 224,
+          "w": 160,
+          "h": 25,
+          "address": "D265",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": true,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 16,
+          "y": 260,
+          "w": 66,
+          "h": 25,
+          "text": "库存序号",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 84,
+          "y": 260,
+          "w": 68,
+          "h": 25,
+          "address": "D200",
+          "min": -1,
+          "max": 31,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 158,
+          "y": 260,
+          "w": 86,
+          "h": 25,
+          "label": "带出型号",
+          "address": "D100",
+          "value": 12,
+          "fillColor": "#0284C7",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 16,
+          "y": 300,
+          "w": 228,
+          "h": 36,
+          "label": "新物品类型录入 (CMD=10)",
+          "address": "D100",
+          "value": 10,
+          "fillColor": "#16A34A",
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 16,
+          "y": 344,
+          "w": 228,
+          "h": 34,
+          "label": "现有型号增减库存 (CMD=11)",
+          "address": "D100",
+          "value": 11,
+          "fillColor": "#2563EB",
+          "fontSize": 13
+        },
+        {
+          "type": "nav_button",
+          "x": 16,
+          "y": 386,
+          "w": 228,
+          "h": 32,
+          "label": "前往[5]管理员密码登录",
+          "targetScreen": 5,
+          "fillColor": "#475569",
+          "fontSize": 12
+        },
+        {
+          "type": "card",
+          "x": 258,
+          "y": 45,
+          "w": 534,
+          "h": 387,
+          "title": "仓库实时库存表 (掉电保持 HD2300 · 32种物料 · 自动联动借还库存)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#3B276B",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 266,
+          "y": 78,
+          "w": 64,
+          "h": 24,
+          "text": "已录种类:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 330,
+          "y": 78,
+          "w": 42,
+          "h": 24,
+          "address": "HD115",
+          "digits": 2,
+          "bold": true,
+          "fgColor": "#6D28D9"
+        },
+        {
+          "type": "label",
+          "x": 374,
+          "y": 78,
+          "w": 42,
+          "h": 24,
+          "text": "/32种",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 422,
+          "y": 78,
+          "w": 50,
+          "h": 24,
+          "text": "当前页:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 472,
+          "y": 78,
+          "w": 36,
+          "h": 24,
+          "address": "HD122",
+          "digits": 2
+        },
+        {
+          "type": "write_button",
+          "x": 518,
+          "y": 77,
+          "w": 82,
+          "h": 26,
+          "label": "上一页",
+          "fillColor": "#475569",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 3
+            },
+            {
+              "address": "D100",
+              "value": 31
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 606,
+          "y": 77,
+          "w": 82,
+          "h": 26,
+          "label": "下一页",
+          "fillColor": "#475569",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 3
+            },
+            {
+              "address": "D100",
+              "value": 32
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 694,
+          "y": 77,
+          "w": 90,
+          "h": 26,
+          "label": "全表刷新",
+          "fillColor": "#0284C7",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 3
+            },
+            {
+              "address": "D100",
+              "value": 33
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 264,
+          "y": 109,
+          "w": 520,
+          "h": 26,
+          "fillColor": "#3B276B",
+          "borderColor": "#2E1065"
+        },
+        {
+          "type": "label",
+          "x": 264,
+          "y": 110,
+          "w": 134,
+          "h": 24,
+          "text": "物品型号",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 400,
+          "y": 110,
+          "w": 56,
+          "h": 24,
+          "text": "总库存",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 458,
+          "y": 110,
+          "w": 56,
+          "h": 24,
+          "text": "可借数",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 516,
+          "y": 110,
+          "w": 56,
+          "h": 24,
+          "text": "已借出",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 574,
+          "y": 110,
+          "w": 76,
+          "h": 24,
+          "text": "库位",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "label",
+          "x": 652,
+          "y": 110,
+          "w": 132,
+          "h": 24,
+          "text": "物料备注",
+          "fgColor": "#FFFFFF",
+          "fontSize": 12,
+          "bold": true,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 264,
+          "y": 140,
+          "w": 134,
+          "h": 48,
+          "address": "D1101",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 400,
+          "y": 140,
+          "w": 56,
+          "h": 48,
+          "address": "D1114",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13
+        },
+        {
+          "type": "numeric_display",
+          "x": 458,
+          "y": 140,
+          "w": 56,
+          "h": 48,
+          "address": "D1115",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "numeric_display",
+          "x": 516,
+          "y": 140,
+          "w": 56,
+          "h": 48,
+          "address": "D1116",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 574,
+          "y": 140,
+          "w": 76,
+          "h": 48,
+          "address": "D1117",
+          "wordLength": 9,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 652,
+          "y": 140,
+          "w": 132,
+          "h": 48,
+          "address": "D1126",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 264,
+          "y": 196,
+          "w": 134,
+          "h": 48,
+          "address": "D1140",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 400,
+          "y": 196,
+          "w": 56,
+          "h": 48,
+          "address": "D1153",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13
+        },
+        {
+          "type": "numeric_display",
+          "x": 458,
+          "y": 196,
+          "w": 56,
+          "h": 48,
+          "address": "D1154",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "numeric_display",
+          "x": 516,
+          "y": 196,
+          "w": 56,
+          "h": 48,
+          "address": "D1155",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 574,
+          "y": 196,
+          "w": 76,
+          "h": 48,
+          "address": "D1156",
+          "wordLength": 9,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 652,
+          "y": 196,
+          "w": 132,
+          "h": 48,
+          "address": "D1165",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 264,
+          "y": 252,
+          "w": 134,
+          "h": 48,
+          "address": "D1179",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 400,
+          "y": 252,
+          "w": 56,
+          "h": 48,
+          "address": "D1192",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13
+        },
+        {
+          "type": "numeric_display",
+          "x": 458,
+          "y": 252,
+          "w": 56,
+          "h": 48,
+          "address": "D1193",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "numeric_display",
+          "x": 516,
+          "y": 252,
+          "w": 56,
+          "h": 48,
+          "address": "D1194",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 574,
+          "y": 252,
+          "w": 76,
+          "h": 48,
+          "address": "D1195",
+          "wordLength": 9,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 652,
+          "y": 252,
+          "w": 132,
+          "h": 48,
+          "address": "D1204",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 264,
+          "y": 308,
+          "w": 134,
+          "h": 48,
+          "address": "D1218",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 400,
+          "y": 308,
+          "w": 56,
+          "h": 48,
+          "address": "D1231",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13
+        },
+        {
+          "type": "numeric_display",
+          "x": 458,
+          "y": 308,
+          "w": 56,
+          "h": 48,
+          "address": "D1232",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "numeric_display",
+          "x": 516,
+          "y": 308,
+          "w": 56,
+          "h": 48,
+          "address": "D1233",
+          "digits": 4,
+          "bgColor": "#F8FAFC",
+          "fontSize": 13,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 574,
+          "y": 308,
+          "w": 76,
+          "h": 48,
+          "address": "D1234",
+          "wordLength": 9,
+          "displayBytes": 8,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 652,
+          "y": 308,
+          "w": 132,
+          "h": 48,
+          "address": "D1243",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#F8FAFC",
+          "fontSize": 11
+        },
+        {
+          "type": "string_display",
+          "x": 264,
+          "y": 364,
+          "w": 134,
+          "h": 48,
+          "address": "D1257",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 400,
+          "y": 364,
+          "w": 56,
+          "h": 48,
+          "address": "D1270",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13
+        },
+        {
+          "type": "numeric_display",
+          "x": 458,
+          "y": 364,
+          "w": 56,
+          "h": 48,
+          "address": "D1271",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "numeric_display",
+          "x": 516,
+          "y": 364,
+          "w": 56,
+          "h": 48,
+          "address": "D1272",
+          "digits": 4,
+          "bgColor": "#FFFFFF",
+          "fontSize": 13,
+          "fgColor": "#B45309"
+        },
+        {
+          "type": "string_display",
+          "x": 574,
+          "y": 364,
+          "w": 76,
+          "h": 48,
+          "address": "D1273",
+          "wordLength": 9,
+          "displayBytes": 8,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11,
+          "align": "center"
+        },
+        {
+          "type": "string_display",
+          "x": 652,
+          "y": 364,
+          "w": 132,
+          "h": 48,
+          "address": "D1282",
+          "wordLength": 13,
+          "displayBytes": 14,
+          "bgColor": "#FFFFFF",
+          "fontSize": 11
+        }
+      ]
+    },
+    {
+      "screenNo": 4,
+      "name": "全面模糊检索中心",
+      "bgColor": "#EEF2F6",
+      "widgets": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 800,
+          "h": 40,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "label",
+          "x": 10,
+          "y": 5,
+          "w": 266,
+          "h": 30,
+          "text": "信捷仓库借用/交接管理系统 (TD屏)",
+          "fgColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 278,
+          "y": 7,
+          "w": 38,
+          "h": 26,
+          "text": "心跳:",
+          "fgColor": "#CBD5E1",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 7,
+          "w": 58,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bgColor": "#0F172A",
+          "fgColor": "#38BDF8",
+          "borderColor": "#334155",
+          "fontSize": 13,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 380,
+          "y": 6,
+          "w": 126,
+          "h": 28,
+          "address": "D104",
+          "fontSize": 13,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "身份: 访问者",
+              "bgColor": "#475569",
+              "fgColor": "#F8FAFC"
+            },
+            {
+              "value": 1,
+              "text": "身份: 管理员",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "multistate_text",
+          "x": 512,
+          "y": 6,
+          "w": 280,
+          "h": 28,
+          "address": "D101",
+          "fontSize": 12,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "状态: 就绪 / 操作成功 (0)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -101,
+              "text": "拒借: 借用表已满10条 (-101)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -102,
+              "text": "错误: 库存无此物品型号 (-102)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -103,
+              "text": "错误: 可借库存数量不足 (-103)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -104,
+              "text": "错误: 姓名/型号/数量无效 (-104)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -105,
+              "text": "提示: 该物品型号已存在 (-105)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -106,
+              "text": "错误: 库存种类已满32种 (-106)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -107,
+              "text": "错误: 未找到在借单/超量 (-107)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -201,
+              "text": "登录失败: 管理员密码错误 (-201)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -403,
+              "text": "权限拦截: 需管理员登录 (-403)",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -500,
+              "text": "错误: 未知命令码 (-500)",
+              "bgColor": "#7F1D1D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 438,
+          "w": 800,
+          "h": 42,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "nav_button",
+          "x": 10,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[1] 借用登记表",
+          "targetScreen": 1,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 168,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[2] 交接登记表",
+          "targetScreen": 2,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 326,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[3] 库存与新录入",
+          "targetScreen": 3,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 484,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[4] 全面模糊检索",
+          "targetScreen": 4,
+          "active": true,
+          "fillColor": "#EA580C",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 642,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[5] 权限与联调",
+          "targetScreen": 5,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "card",
+          "x": 8,
+          "y": 45,
+          "w": 456,
+          "h": 387,
+          "title": "全面方便检索条件 (一键全字段模糊关键字 + 多维组合过滤)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#0369A1",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 76,
+          "w": 432,
+          "h": 22,
+          "text": "全字段模糊关键字 (姓名 / 物品型号 / 日期时间 / 库位 / 备注 任意匹配):",
+          "fontSize": 12,
+          "bold": true,
+          "fgColor": "#0F172A"
+        },
+        {
+          "type": "string_input",
+          "x": 18,
+          "y": 100,
+          "w": 304,
+          "h": 30,
+          "address": "D301",
+          "wordLength": 13,
+          "allowChinese": true,
+          "fontSize": 14,
+          "borderColor": "#0284C7"
+        },
+        {
+          "type": "write_button",
+          "x": 328,
+          "y": 100,
+          "w": 126,
+          "h": 30,
+          "label": "立即模糊检索",
+          "address": "D100",
+          "value": 30,
+          "fillColor": "#0284C7",
+          "fontSize": 13
+        },
+        {
+          "type": "line",
+          "x": 18,
+          "y": 138,
+          "x2": 452,
+          "y2": 138,
+          "color": "#E2E8F0"
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 148,
+          "w": 54,
+          "h": 26,
+          "text": "按姓名:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 74,
+          "y": 148,
+          "w": 144,
+          "h": 26,
+          "address": "D314",
+          "wordLength": 11,
+          "displayBytes": 16,
+          "allowChinese": true,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 228,
+          "y": 148,
+          "w": 54,
+          "h": 26,
+          "text": "按工号:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 284,
+          "y": 148,
+          "w": 170,
+          "h": 26,
+          "address": "D326",
+          "dataType": "DINT",
+          "min": 0,
+          "max": 99999999,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 186,
+          "w": 54,
+          "h": 26,
+          "text": "按型号:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 74,
+          "y": 186,
+          "w": 144,
+          "h": 26,
+          "address": "D328",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": false,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 228,
+          "y": 186,
+          "w": 54,
+          "h": 26,
+          "text": "按时间:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 284,
+          "y": 186,
+          "w": 170,
+          "h": 26,
+          "address": "D341",
+          "wordLength": 13,
+          "displayBytes": 20,
+          "allowChinese": false,
+          "fontSize": 11
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 224,
+          "w": 54,
+          "h": 26,
+          "text": "按备注:",
+          "fontSize": 12
+        },
+        {
+          "type": "string_input",
+          "x": 74,
+          "y": 224,
+          "w": 144,
+          "h": 26,
+          "address": "D354",
+          "wordLength": 13,
+          "displayBytes": 16,
+          "allowChinese": true,
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 228,
+          "y": 224,
+          "w": 54,
+          "h": 26,
+          "text": "主目标:",
+          "fontSize": 12
+        },
+        {
+          "type": "multistate_text",
+          "x": 284,
+          "y": 224,
+          "w": 170,
+          "h": 26,
+          "address": "D300",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 1,
+              "text": "目标1: 设备借用表",
+              "bgColor": "#1D4ED8",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 2,
+              "text": "目标2: 设备交接表",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 3,
+              "text": "目标3: 实时库存表",
+              "bgColor": "#6D28D9",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 18,
+          "y": 264,
+          "w": 138,
+          "h": 34,
+          "label": "检索借用登记表",
+          "fillColor": "#2563EB",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 1
+            },
+            {
+              "address": "D367",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 166,
+          "y": 264,
+          "w": 138,
+          "h": 34,
+          "label": "检索交接登记表",
+          "fillColor": "#0D9488",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 2
+            },
+            {
+              "address": "D367",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 314,
+          "y": 264,
+          "w": 140,
+          "h": 34,
+          "label": "检索实时库存表",
+          "fillColor": "#7C3AED",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D300",
+              "value": 3
+            },
+            {
+              "address": "D367",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 18,
+          "y": 310,
+          "w": 138,
+          "h": 32,
+          "label": "快捷搜: 李四四四",
+          "address": "D100",
+          "value": 34,
+          "fillColor": "#0369A1",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 166,
+          "y": 310,
+          "w": 152,
+          "h": 32,
+          "label": "快捷搜: XDH-60T4-E",
+          "address": "D100",
+          "value": 35,
+          "fillColor": "#0369A1",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 326,
+          "y": 310,
+          "w": 128,
+          "h": 32,
+          "label": "清空全部条件",
+          "address": "D100",
+          "value": 33,
+          "fillColor": "#64748B",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 354,
+          "w": 434,
+          "h": 24,
+          "text": "提示: 单次检索自动同步过滤三张表并更新右侧命中数，点右侧按钮即刻查看!",
+          "fgColor": "#475569",
+          "fontSize": 11
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 380,
+          "w": 434,
+          "h": 24,
+          "text": "支持GBK双字节边界安全匹配与ASCII大小写不敏感子串检索。",
+          "fgColor": "#64748B",
+          "fontSize": 11
+        },
+        {
+          "type": "card",
+          "x": 472,
+          "y": 45,
+          "w": 320,
+          "h": 387,
+          "title": "三表实时检索命中总览与跳转",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#0369A1",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 86,
+          "w": 136,
+          "h": 28,
+          "text": "1. 借用登记表命中:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 622,
+          "y": 86,
+          "w": 54,
+          "h": 28,
+          "address": "HD123",
+          "digits": 3,
+          "bold": true,
+          "fgColor": "#1D4ED8"
+        },
+        {
+          "type": "nav_button",
+          "x": 684,
+          "y": 86,
+          "w": 98,
+          "h": 28,
+          "label": "查看借用表",
+          "targetScreen": 1,
+          "fillColor": "#2563EB",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 128,
+          "w": 136,
+          "h": 28,
+          "text": "2. 交接登记表命中:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 622,
+          "y": 128,
+          "w": 54,
+          "h": 28,
+          "address": "HD124",
+          "digits": 3,
+          "bold": true,
+          "fgColor": "#0F766E"
+        },
+        {
+          "type": "nav_button",
+          "x": 684,
+          "y": 128,
+          "w": 98,
+          "h": 28,
+          "label": "查看交接表",
+          "targetScreen": 2,
+          "fillColor": "#0D9488",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 170,
+          "w": 136,
+          "h": 28,
+          "text": "3. 实时库存表命中:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 622,
+          "y": 170,
+          "w": 54,
+          "h": 28,
+          "address": "HD125",
+          "digits": 3,
+          "bold": true,
+          "fgColor": "#6D28D9"
+        },
+        {
+          "type": "nav_button",
+          "x": 684,
+          "y": 170,
+          "w": 98,
+          "h": 28,
+          "label": "查看库存表",
+          "targetScreen": 3,
+          "fillColor": "#7C3AED",
+          "fontSize": 12
+        },
+        {
+          "type": "line",
+          "x": 484,
+          "y": 210,
+          "x2": 780,
+          "y2": 210,
+          "color": "#E2E8F0"
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 220,
+          "w": 146,
+          "h": 26,
+          "text": "当前主目标表命中数:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 634,
+          "y": 220,
+          "w": 64,
+          "h": 26,
+          "address": "HD120",
+          "digits": 3,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 254,
+          "w": 146,
+          "h": 26,
+          "text": "当前页码 / 总页数:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 634,
+          "y": 254,
+          "w": 48,
+          "h": 26,
+          "address": "HD122",
+          "digits": 2
+        },
+        {
+          "type": "label",
+          "x": 686,
+          "y": 254,
+          "w": 14,
+          "h": 26,
+          "text": "/",
+          "align": "center"
+        },
+        {
+          "type": "numeric_display",
+          "x": 702,
+          "y": 254,
+          "w": 48,
+          "h": 26,
+          "address": "HD121",
+          "digits": 2
+        },
+        {
+          "type": "label",
+          "x": 484,
+          "y": 292,
+          "w": 296,
+          "h": 22,
+          "text": "前5条命中原始槽位号 (可用于一键归还/核销):",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 484,
+          "y": 318,
+          "w": 54,
+          "h": 26,
+          "address": "D1300",
+          "digits": 3
+        },
+        {
+          "type": "numeric_display",
+          "x": 544,
+          "y": 318,
+          "w": 54,
+          "h": 26,
+          "address": "D1301",
+          "digits": 3
+        },
+        {
+          "type": "numeric_display",
+          "x": 604,
+          "y": 318,
+          "w": 54,
+          "h": 26,
+          "address": "D1302",
+          "digits": 3
+        },
+        {
+          "type": "numeric_display",
+          "x": 664,
+          "y": 318,
+          "w": 54,
+          "h": 26,
+          "address": "D1303",
+          "digits": 3
+        },
+        {
+          "type": "numeric_display",
+          "x": 724,
+          "y": 318,
+          "w": 54,
+          "h": 26,
+          "address": "D1304",
+          "digits": 3
+        },
+        {
+          "type": "write_button",
+          "x": 484,
+          "y": 362,
+          "w": 142,
+          "h": 34,
+          "label": "结果上一页 (31)",
+          "address": "D100",
+          "value": 31,
+          "fillColor": "#475569",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 636,
+          "y": 362,
+          "w": 146,
+          "h": 34,
+          "label": "结果下一页 (32)",
+          "address": "D100",
+          "value": 32,
+          "fillColor": "#475569",
+          "fontSize": 12
+        }
+      ]
+    },
+    {
+      "screenNo": 5,
+      "name": "权限管理与通讯联调",
+      "bgColor": "#EEF2F6",
+      "widgets": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 800,
+          "h": 40,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "label",
+          "x": 10,
+          "y": 5,
+          "w": 266,
+          "h": 30,
+          "text": "信捷仓库借用/交接管理系统 (TD屏)",
+          "fgColor": "#FFFFFF",
+          "fontSize": 15,
+          "bold": true
+        },
+        {
+          "type": "label",
+          "x": 278,
+          "y": 7,
+          "w": 38,
+          "h": 26,
+          "text": "心跳:",
+          "fgColor": "#CBD5E1",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 316,
+          "y": 7,
+          "w": 58,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bgColor": "#0F172A",
+          "fgColor": "#38BDF8",
+          "borderColor": "#334155",
+          "fontSize": 13,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 380,
+          "y": 6,
+          "w": 126,
+          "h": 28,
+          "address": "D104",
+          "fontSize": 13,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "身份: 访问者",
+              "bgColor": "#475569",
+              "fgColor": "#F8FAFC"
+            },
+            {
+              "value": 1,
+              "text": "身份: 管理员",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "multistate_text",
+          "x": 512,
+          "y": 6,
+          "w": 280,
+          "h": 28,
+          "address": "D101",
+          "fontSize": 12,
+          "radius": 4,
+          "states": [
+            {
+              "value": 0,
+              "text": "状态: 就绪 / 操作成功 (0)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -101,
+              "text": "拒借: 借用表已满10条 (-101)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -102,
+              "text": "错误: 库存无此物品型号 (-102)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -103,
+              "text": "错误: 可借库存数量不足 (-103)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -104,
+              "text": "错误: 姓名/型号/数量无效 (-104)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -105,
+              "text": "提示: 该物品型号已存在 (-105)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -106,
+              "text": "错误: 库存种类已满32种 (-106)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -107,
+              "text": "错误: 未找到在借单/超量 (-107)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -201,
+              "text": "登录失败: 管理员密码错误 (-201)",
+              "bgColor": "#B91C1C",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -403,
+              "text": "权限拦截: 需管理员登录 (-403)",
+              "bgColor": "#DC2626",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": -500,
+              "text": "错误: 未知命令码 (-500)",
+              "bgColor": "#7F1D1D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 438,
+          "w": 800,
+          "h": 42,
+          "fillColor": "#1E293B",
+          "borderColor": "#0F172A"
+        },
+        {
+          "type": "nav_button",
+          "x": 10,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[1] 借用登记表",
+          "targetScreen": 1,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 168,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[2] 交接登记表",
+          "targetScreen": 2,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 326,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[3] 库存与新录入",
+          "targetScreen": 3,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 484,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[4] 全面模糊检索",
+          "targetScreen": 4,
+          "active": false,
+          "fillColor": "#334155",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "nav_button",
+          "x": 642,
+          "y": 443,
+          "w": 148,
+          "h": 32,
+          "label": "[5] 权限与联调",
+          "targetScreen": 5,
+          "active": true,
+          "fillColor": "#EA580C",
+          "fontSize": 13,
+          "radius": 5
+        },
+        {
+          "type": "card",
+          "x": 8,
+          "y": 45,
+          "w": 392,
+          "h": 387,
+          "title": "管理员 / 访问者权限区别管理 (默认密码: 888888)",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#334155",
+          "radius": 5
+        },
+        {
+          "type": "multistate_text",
+          "x": 18,
+          "y": 78,
+          "w": 232,
+          "h": 30,
+          "address": "D104",
+          "fontSize": 13,
+          "states": [
+            {
+              "value": 0,
+              "text": "PLC角色: 访问者 (Visitor)",
+              "bgColor": "#475569",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 1,
+              "text": "PLC角色: 管理员 (Admin)",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "bit_lamp",
+          "x": 256,
+          "y": 78,
+          "w": 134,
+          "h": 30,
+          "address": "PSB60",
+          "onText": "屏L1: 已解锁",
+          "offText": "屏L1: 访问者",
+          "onColor": "#15803D",
+          "offColor": "#64748B"
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 120,
+          "w": 72,
+          "h": 28,
+          "text": "登录密码:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 92,
+          "y": 120,
+          "w": 116,
+          "h": 28,
+          "address": "D106",
+          "dataType": "DINT",
+          "min": 0,
+          "max": 99999999,
+          "masked": true,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 214,
+          "y": 120,
+          "w": 94,
+          "h": 28,
+          "label": "管理员登录",
+          "address": "D100",
+          "value": 1,
+          "fillColor": "#16A34A",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 314,
+          "y": 120,
+          "w": 76,
+          "h": 28,
+          "label": "退出登录",
+          "fillColor": "#64748B",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D100",
+              "value": 2
+            },
+            {
+              "address": "PSB60",
+              "value": 0,
+              "dataType": "BIT"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 160,
+          "w": 72,
+          "h": 28,
+          "text": "修改新密:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 92,
+          "y": 160,
+          "w": 116,
+          "h": 28,
+          "address": "D108",
+          "dataType": "DINT",
+          "min": 1,
+          "max": 99999999,
+          "masked": true,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 214,
+          "y": 160,
+          "w": 176,
+          "h": 28,
+          "label": "确认修改密码 (需管理员)",
+          "address": "D100",
+          "value": 3,
+          "fillColor": "#2563EB",
+          "fontSize": 12
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 202,
+          "w": 106,
+          "h": 26,
+          "text": "访问者权限策略:",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 126,
+          "y": 202,
+          "w": 264,
+          "h": 26,
+          "address": "HD104",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 0,
+              "text": "策略0: 访问者仅可检索查阅(禁借还)",
+              "bgColor": "#B45309",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 1,
+              "text": "策略1: 访问者可常规借还(禁管库存)",
+              "bgColor": "#0F766E",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 18,
+          "y": 236,
+          "w": 182,
+          "h": 30,
+          "label": "允许访问者借还 (管)",
+          "fillColor": "#0D9488",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D105",
+              "value": 1
+            },
+            {
+              "address": "D100",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "type": "write_button",
+          "x": 208,
+          "y": 236,
+          "w": 182,
+          "h": 30,
+          "label": "设访问者纯只读 (管)",
+          "fillColor": "#B45309",
+          "fontSize": 12,
+          "writes": [
+            {
+              "address": "D105",
+              "value": 0
+            },
+            {
+              "address": "D100",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "x": 18,
+          "y": 280,
+          "w": 154,
+          "h": 28,
+          "text": "强制核销在借槽位(0-9):",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_input",
+          "x": 174,
+          "y": 280,
+          "w": 58,
+          "h": 28,
+          "address": "D105",
+          "min": 0,
+          "max": 9,
+          "fontSize": 13
+        },
+        {
+          "type": "write_button",
+          "x": 240,
+          "y": 280,
+          "w": 150,
+          "h": 28,
+          "label": "强制核销借单(管)",
+          "address": "D100",
+          "value": 23,
+          "fillColor": "#DC2626",
+          "fontSize": 12
+        },
+        {
+          "type": "nav_button",
+          "x": 18,
+          "y": 322,
+          "w": 240,
+          "h": 32,
+          "label": "打开触摸屏系统密码登录(60001)",
+          "targetScreen": 60001,
+          "fillColor": "#334155",
+          "fontSize": 12
+        },
+        {
+          "type": "nav_button",
+          "x": 266,
+          "y": 322,
+          "w": 124,
+          "h": 32,
+          "label": "屏密码修改",
+          "targetScreen": 60003,
+          "fillColor": "#475569",
+          "fontSize": 12
+        },
+        {
+          "type": "write_button",
+          "x": 18,
+          "y": 364,
+          "w": 372,
+          "h": 34,
+          "label": "重置清空仓库并恢复默认物料 (屏L1硬件锁+PLC管理员)",
+          "address": "D100",
+          "value": 90,
+          "passwordLevel": 1,
+          "fillColor": "#991B1B",
+          "fontSize": 12
+        },
+        {
+          "type": "card",
+          "x": 408,
+          "y": 45,
+          "w": 384,
+          "h": 387,
+          "title": "客户通讯联调诊断与规格书一键全自检",
+          "fillColor": "#FFFFFF",
+          "borderColor": "#CBD5E1",
+          "headerColor": "#1E3A5F",
+          "radius": 5
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 82,
+          "w": 152,
+          "h": 26,
+          "text": "1秒通讯心跳 (D80):",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 576,
+          "y": 82,
+          "w": 88,
+          "h": 26,
+          "address": "D80",
+          "digits": 5,
+          "bold": true,
+          "fgColor": "#0284C7"
+        },
+        {
+          "type": "multistate_text",
+          "x": 672,
+          "y": 82,
+          "w": 108,
+          "h": 26,
+          "address": "D81",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 0,
+              "text": "PLC未就绪",
+              "bgColor": "#64748B",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 1,
+              "text": "PLC已就绪(1)",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 118,
+          "w": 152,
+          "h": 26,
+          "text": "扫描周期计数 (D82):",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 576,
+          "y": 118,
+          "w": 116,
+          "h": 26,
+          "address": "D82",
+          "dataType": "DINT",
+          "digits": 9
+        },
+        {
+          "type": "numeric_display",
+          "x": 698,
+          "y": 118,
+          "w": 82,
+          "h": 26,
+          "address": "D84",
+          "digits": 4
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 154,
+          "w": 152,
+          "h": 26,
+          "text": "PLC时钟(年/月/日/时/分):",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 576,
+          "y": 154,
+          "w": 50,
+          "h": 26,
+          "address": "D90",
+          "digits": 4
+        },
+        {
+          "type": "numeric_display",
+          "x": 630,
+          "y": 154,
+          "w": 34,
+          "h": 26,
+          "address": "D91",
+          "digits": 2
+        },
+        {
+          "type": "numeric_display",
+          "x": 668,
+          "y": 154,
+          "w": 34,
+          "h": 26,
+          "address": "D92",
+          "digits": 2
+        },
+        {
+          "type": "numeric_display",
+          "x": 706,
+          "y": 154,
+          "w": 34,
+          "h": 26,
+          "address": "D93",
+          "digits": 2
+        },
+        {
+          "type": "numeric_display",
+          "x": 744,
+          "y": 154,
+          "w": 36,
+          "h": 26,
+          "address": "D94",
+          "digits": 2
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 192,
+          "w": 152,
+          "h": 28,
+          "text": "双向写测试输入 (D86):",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_input",
+          "x": 576,
+          "y": 192,
+          "w": 96,
+          "h": 28,
+          "address": "D86",
+          "min": -30000,
+          "max": 30000,
+          "fontSize": 13
+        },
+        {
+          "type": "label",
+          "x": 680,
+          "y": 192,
+          "w": 100,
+          "h": 28,
+          "text": "(写入任意数N)",
+          "fgColor": "#64748B",
+          "fontSize": 11
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 228,
+          "w": 152,
+          "h": 28,
+          "text": "PLC实时回显 N+1 (D87):",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 576,
+          "y": 228,
+          "w": 96,
+          "h": 28,
+          "address": "D87",
+          "digits": 6,
+          "bold": true,
+          "fgColor": "#15803D"
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 266,
+          "w": 152,
+          "h": 26,
+          "text": "最近命令/完成计数:",
+          "fontSize": 12
+        },
+        {
+          "type": "numeric_display",
+          "x": 576,
+          "y": 266,
+          "w": 96,
+          "h": 26,
+          "address": "D102",
+          "digits": 4
+        },
+        {
+          "type": "numeric_display",
+          "x": 680,
+          "y": 266,
+          "w": 100,
+          "h": 26,
+          "address": "D103",
+          "digits": 5
+        },
+        {
+          "type": "write_button",
+          "x": 420,
+          "y": 306,
+          "w": 360,
+          "h": 40,
+          "label": "一键执行需求规格书全场景自检 (CMD=99)",
+          "address": "D100",
+          "value": 99,
+          "fillColor": "#0284C7",
+          "fontSize": 14
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 356,
+          "w": 114,
+          "h": 28,
+          "text": "自检结果(D110):",
+          "fontSize": 12,
+          "bold": true
+        },
+        {
+          "type": "numeric_display",
+          "x": 536,
+          "y": 356,
+          "w": 54,
+          "h": 28,
+          "address": "D110",
+          "digits": 3,
+          "bold": true
+        },
+        {
+          "type": "multistate_text",
+          "x": 596,
+          "y": 356,
+          "w": 184,
+          "h": 28,
+          "address": "D110",
+          "fontSize": 12,
+          "states": [
+            {
+              "value": 0,
+              "text": "等待执行自检 (0)",
+              "bgColor": "#64748B",
+              "fgColor": "#FFFFFF"
+            },
+            {
+              "value": 63,
+              "text": "6项规格全部通过! (63)",
+              "bgColor": "#15803D",
+              "fgColor": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "x": 420,
+          "y": 392,
+          "w": 360,
+          "h": 24,
+          "text": "覆盖验证: 新录入/张三+李四四四/满10拒借/满20覆盖/模糊检索",
+          "fgColor": "#64748B",
+          "fontSize": 11
+        }
+      ]
+    }
+  ]
+}

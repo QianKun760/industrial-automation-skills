@@ -1,0 +1,3 @@
+interface:
+  display_name: "信捷 PLC 编程与工程检查"
+  short_description: "按个人编程约定分析信捷 XDP 与配套 XJP，制定修改方案并检查范围和地址重叠"

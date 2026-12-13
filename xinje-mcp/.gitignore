@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+
+# Temporary / runtime files
+*.tmp
+*.log
+tmp/
+.venv/
+__pycache__/
+
+# Never commit proprietary vendor binaries (BYOI: Bring Your Own Installation)
+XDPPro.exe
+TWinEx.exe
+*.dll
+!examples/**
